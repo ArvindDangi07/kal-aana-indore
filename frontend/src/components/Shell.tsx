@@ -26,13 +26,13 @@ export function OfficeSearch({ open, onOpenChange }: { open: boolean; onOpenChan
           <Command label="Find an office" className="flex flex-col" loop>
             <div className="flex items-center gap-3 border-b border-rule/80 px-5">
               <Search className="size-[18px] shrink-0 text-brand" aria-hidden />
-              <Command.Input autoFocus placeholder="Find an office: KA-05, Yelahanka, Basavanagudi" className="h-[3.75rem] min-w-0 flex-1 bg-transparent text-[1.05rem] text-ink outline-none placeholder:text-muted" />
+              <Command.Input autoFocus placeholder="Find an office: MP-09, Moti Tabela, Collectorate, PSK Indore" className="h-[3.75rem] min-w-0 flex-1 bg-transparent text-[1.05rem] text-ink outline-none placeholder:text-muted" />
               <button type="button" onClick={() => onOpenChange(false)} className={cn(kbd, "cursor-pointer px-1.5 hover:text-ink")} aria-label="Close">esc</button>
             </div>
             <Command.List className="max-h-[min(56vh,480px)] scroll-py-2 overflow-y-auto overscroll-contain px-2 pb-2">
               <Command.Empty className="px-6 py-12 text-center">
                 <span className="serif block text-2xl text-ink">No office matches.</span>
-                <span className="mt-1 block text-sm text-muted">Try a code like KA-03, or part of a name.</span>
+                <span className="mt-1 block text-sm text-muted">Try a code like MP-09, or part of a name like Moti Tabela.</span>
               </Command.Empty>
               {!data && <Command.Loading><p className="px-3 py-6 text-sm text-muted">Loading offices…</p></Command.Loading>}
               {data && Object.entries(data.types).map(([type, t]) => (
@@ -253,8 +253,8 @@ export function Footer({ asOf, searches }: { asOf?: string; searches?: number })
           </p>
         </div>
         <p className="max-w-3xl leading-relaxed md:text-right">
-          Data as of {asOf ?? "…"}: the Karnataka Transport Department, Department of Stamps and Registration and Passport Seva
-          (Ministry of External Affairs) directories, the Sakala Service Compendium and the Passport Seva Citizen's Charter, and Google
+          Data as of {asOf ?? "…"}: Indore District Administration (indore.nic.in), MP Transport Department, MP Registration and Stamps (mpigr.gov.in),
+          Indore Municipal Corporation, Passport Seva (MEA), MP Lok Seva Guarantee (mpedistrict.gov.in), and OpenStreetMap coordinates.
           Maps, Maps Reviews, Search, AI Overview, AI Mode and Bing Maps results collected through{" "}
           <a className="underline underline-offset-2 hover:text-ink" href="https://serpapi.com">SerpApi</a>
           {searches ? ` (${searches} searches, each traceable by its search ID)` : ""}. Reviews are self-selected; names and unverified mobile numbers are masked.

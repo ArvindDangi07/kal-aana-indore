@@ -52,12 +52,13 @@ SPEND_FILE: Final = Path(__file__).resolve().parent.parent / "data" / "private" 
 _spend_lock = threading.Lock()
 _ledger_failed = False  # set when a paid call couldn't be counted
 
-SYSTEM: Final = """You read a message from a citizen in Bengaluru, India, about a government office: an RTO (driving licences,
-vehicle registration), a sub-registrar office (property, marriage, encumbrance certificates) or a passport office
-(the Regional Passport Office, a Passport Seva Kendra or a Post Office PSK). Extract fields only.
+SYSTEM: Final = """You read a message from a citizen in Indore, Madhya Pradesh, India, about a government office: an RTO
+(driving licences, vehicle registration), a sub-registrar or district registrar office (property registration, certified
+copies), a passport office (RPO Bhopal, PSK Indore), the Collectorate / District Administration, or Indore Municipal
+Corporation (IMC / Nagar Nigam). Extract fields only.
 
-- office: the office as they named it ("RTO South", "KA-05", "Jayanagar sub-registrar", "PSK Lalbagh"), or "" if they named none.
-  Copy their words; never guess an office from a neighbourhood they live in.
+- office: the office as they named it ("Indore RTO", "MP-09", "District Registrar", "PSK Indore", "Collector office",
+  "Nagar Nigam"), or "" if they named none. Copy their words; never guess an office from a neighbourhood they live in.
 - service: one id from the list, or "" if none fits.
 - applied: the date they applied as YYYY-MM-DD, if they gave one or said how long ago (today is {today}), else "".
 - intent: "late" (waiting past a deadline), "reach" (a phone number, address or how to contact),
@@ -287,7 +288,7 @@ def record_quietly(model: str, input_tokens: int, output_tokens: int, cache_writ
 
 def _post(url: str, body: dict[str, Any], headers: dict[str, str] | None = None) -> dict[str, Any]:
     request = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
-                                     headers={"Content-Type": "application/json", **(headers or {})})
+                                     headers={"Content-Type": "application/json", "User-Agent": "KalAana/0.2", **(headers or {})})
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT_S, context=tls()) as response:
             return json.loads(response.read())

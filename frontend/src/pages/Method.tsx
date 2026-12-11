@@ -14,7 +14,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 const ENGINES: Record<string, { label: string; icon: LucideIcon; what: string }> = {
   google_maps: { label: "Google Maps", icon: MapPinned, what: "Every office's listing: phone, hours, website, and whether anyone has claimed it" },
   google_maps_reviews: { label: "Maps Reviews", icon: MessageSquareText, what: "Newest reviews for unbiased counts, plus keyword pages for evidence" },
-  google: { label: "Google Search", icon: Search, what: '"<office> phone number", searched from Bengaluru, as a citizen would' },
+  google: { label: "Google Search", icon: Search, what: '"<office> phone number", searched from Indore, as a citizen would' },
   google_ai_overview: { label: "AI Overview", icon: Sparkles, what: "What Google's AI tells that citizen, every number and PIN checked" },
   google_ai_mode: { label: "AI Mode", icon: Bot, what: "The same question in Google's AI Mode, checked the same way, to compare the two AI answers" },
   bing_maps: { label: "Bing Maps", icon: Globe, what: "Each office looked up outside Google, matched to its Google listing by location" },
@@ -124,7 +124,7 @@ function Pipeline({ engines, searches }: { engines: Record<string, number>; sear
         <text x={L.snap.x + 18} y={L.snap.y + (narrowLayout ? 94 : 108)} className="fill-ink-2 text-[12px]">{narrowLayout ? "searches, each with" : "searches, each with its"}</text>
         <text x={L.snap.x + 18} y={L.snap.y + (narrowLayout ? 109 : 124)} className="fill-ink-2 text-[12px]">{narrowLayout ? "its search ID" : "SerpApi search ID"}</text>
       </Node>
-      <Node b={L.promise} title="The promise" sub={narrowLayout ? "Directories and" : "Official directories, the Sakala"}>
+      <Node b={L.promise} title="The promise" sub={narrowLayout ? "Directories and" : "Official directories & MP"}>
         <text x={L.promise.x + 18} y={L.promise.y + 66} className="fill-ink-2 text-[13.5px]">{narrowLayout ? "time limits" : "compendium, the Citizen's Charter"}</text>
       </Node>
       <Node b={L.score} title="Scoring" tone="brand">
@@ -216,7 +216,7 @@ export default function Method() {
   useTitle("Method");
   const { data: overview } = useJSON<Overview>("/api/overview");
   const { data: method } = useJSON<MethodData>("/api/method");
-  const { data: sample } = useJSON<OfficeDetail>("/api/office/rto-ka05");
+  const { data: sample } = useJSON<OfficeDetail>("/api/office/col-indore");
   const engines: Record<string, number> = {};
   Object.values(overview?.types ?? {}).forEach((t) => Object.entries(t.searches_by_engine).forEach(([k, v]) => (engines[k] = (engines[k] ?? 0) + v)));
   const rules = overview?.types.rto?.rules;
@@ -271,8 +271,8 @@ export default function Method() {
             <p className={prose}>Every office starts from what it officially promises: the phone numbers its own department publishes, and the working days the law gives it for each service. These come from official documents, not from searches, so they are the yardstick everything else is measured against.</p>
             <div className="mt-8 grid gap-3 sm:grid-cols-2 [&>*]:min-w-0">
               {([
-                [Landmark, "Official directories", "Phone numbers and addresses from the Karnataka Transport Department, the Department of Stamps and Registration and Passport Seva (Ministry of External Affairs)."],
-                [FileSearch, "Time limits", "Karnataka's Sakala Service Compendium, with the PDF page for each service. Passport offices follow the Passport Seva Citizen's Charter, counted from the day complete documents are received."],
+                [Landmark, "Official directories", "Phone numbers and addresses from indore.nic.in (Collectorate, Zila Panchayat, District Registrar, IMC), MP Transport Department, MP Registration and Stamps (mpigr.gov.in), and Passport Seva (MEA)."],
+                [FileSearch, "Time limits", "Madhya Pradesh Lok Seva Guarantee Act, 2010 (unverified department timelines are marked explicitly, never guessed). Passport offices follow the national MEA Citizen's Charter."],
               ] as const).map(([Icon, title, text]) => (
                 <div key={title} className="surface rounded-[1.5rem] p-6">
                   <span className="grid size-11 place-items-center rounded-full bg-kept-soft text-kept"><Icon className="size-5" aria-hidden /></span>
@@ -430,8 +430,7 @@ claude mcp add kal-aana -- .venv/bin/kalaana-mcp`}</Code>
 
           <Section id="scale" title="From one city to all of India">
             <p className={prose}>
-              Nothing here is tied to Bengaluru: a new city is a <Mono>CITIES</Mono> entry and the department's directory, Karnataka's other
-              cities reuse the Sakala time limits, and the passport Citizen's Charter is national. At the pilot's 10.5 searches per office,
+              Nothing here is tied to one city: adding another Madhya Pradesh district or office type is a <Mono>CITIES</Mono> entry and a sourced TOML directory in <Mono>data/official/</Mono>. At ~10.5 SerpApi searches per office,
               mostly Maps Reviews, a national sweep is about 80,000 searches. The harder part is collecting each state's directories and Right
               to Services time limits, not the searches.
             </p>
@@ -448,7 +447,7 @@ claude mcp add kal-aana -- .venv/bin/kalaana-mcp`}</Code>
                 </thead>
                 <tbody>
                   {[
-                    ["Bengaluru pilot (measured)", "60", "628", "$6 to $9 (covered by free credits)"],
+                    ["Indore baseline (official data)", "7", "0", "Offline (no SerpApi credits spent yet)"],
                     ["RTOs and passport offices, all of India", "2,000", "21,000", "$210 to $320"],
                     ["RTOs, sub-registrars and passport offices, all of India", "7,000 to 8,000", "80,000", "$1,000"],
                   ].map(([scope, offices, searches, cost]) => (

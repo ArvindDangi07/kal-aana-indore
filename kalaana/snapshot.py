@@ -241,7 +241,7 @@ def _trail(office: Office, evidence: dict[str, Any], searches: list[dict[str, An
                     else f"newest reviews of {which}" + (", next page" if params.get("next_page_token") else ""))
             steps.append(_step(engine, what[0].upper() + what[1:], params, s["search_id"]))
     if view:
-        params = citizen.search_params(office, CITIES_BY_NAME[evidence.get("city", "Bengaluru")])
+        params = citizen.search_params(office, CITIES_BY_NAME[evidence.get("city", "Indore")])
         steps.append(_step("google", f'Google Search, as a citizen: "{view["query"]}"', params, view["search_id"]))
         if view.get("ai_followup"):
             token = _ai_page_token(params)
@@ -250,7 +250,7 @@ def _trail(office: Office, evidence: dict[str, Any], searches: list[dict[str, An
                 steps.append(_step("google_ai_overview", "Google's AI Overview for that search", ai_params,
                                    _cached_id(ai_params)))
         if view.get("mode_search_id"):
-            mode_params = citizen.ai_mode_params(office, CITIES_BY_NAME[evidence.get("city", "Bengaluru")])
+            mode_params = citizen.ai_mode_params(office, CITIES_BY_NAME[evidence.get("city", "Indore")])
             steps.append(_step("google_ai_mode", "The same question in Google's AI Mode", mode_params, view["mode_search_id"]))
     return steps
 

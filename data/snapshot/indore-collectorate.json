@@ -1,0 +1,565 @@
+{
+ "city": "Indore",
+ "office_type": "collectorate",
+ "profile": {
+  "label": "District Administration & Collectorate",
+  "short": "collectorate office",
+  "plural": "collectorate offices",
+  "department": "District Administration, Indore",
+  "officer": "District Collector",
+  "review_queries": [
+   "phone",
+   "bribe",
+   "agent"
+  ],
+  "promise": "the law",
+  "promise_name": "Madhya Pradesh Lok Seva Guarantee Act, 2010",
+  "directory_url": "https://indore.nic.in/en/contact-us/"
+ },
+ "as_of": "2026-12-11",
+ "rules": {
+  "issue_window_days": 365,
+  "min_sample": 10,
+  "recent_days": 730,
+  "breach_margin_pct": 25
+ },
+ "headline": {
+  "offices": 2,
+  "official_phone": 2,
+  "official_landline": 2,
+  "listed": 2,
+  "not_found": [],
+  "listing_no_phone": 2,
+  "listing_official_phone": 0,
+  "listing_phone_shown": 0,
+  "listing_phone_not_in_directory": 0,
+  "shared_listing_numbers": [],
+  "listing_unclaimed": 2,
+  "ai_overviews": 0,
+  "ai_first_number_right": 0,
+  "ai_address_wrong": [],
+  "ai_first_number_from_listing": 0,
+  "bing_checked": 0,
+  "bing_found": 0,
+  "bing_no_phone": 0,
+  "bing_official_phone": 0,
+  "ai_mode_answers": 0,
+  "ai_mode_first_number_right": 0,
+  "ai_mode_address_wrong": [],
+  "citizen_checked": 1,
+  "sampled": 2,
+  "recent_breaches": 0,
+  "enough_evidence": 0
+ },
+ "offices": [
+  {
+   "id": "col-indore",
+   "code": "",
+   "name": "Collector Office, Indore",
+   "display_name": "Collector Office, Indore",
+   "office_type": "collectorate",
+   "aliases": [
+    "Collectorate Indore",
+    "DM Office Indore",
+    "District Magistrate Indore",
+    "Moti Tabela",
+    "Jansunwai",
+    "Lok Seva Kendra Collectorate"
+   ],
+   "kind": "Collectorate",
+   "address": "New Administrative Complex, First Floor, Room No. 101, Moti Tabela, Indore, Madhya Pradesh 452007",
+   "pincode": "452007",
+   "email": "dmindore@nic.in",
+   "source_url": "https://indore.nic.in/en/contact-us/",
+   "notes": [
+    "indore.nic.in/en/contact-us/ publishes PIN 452007, while indore.nic.in/en/collectorate/ publishes PIN 452010 for the same New Administrative Complex."
+   ],
+   "official_phones": [
+    {
+     "display": "0731 244 9111",
+     "label": "landline",
+     "tel": "+917312449111"
+    }
+   ],
+   "listing": {
+    "data_id": "0x3962fda694305719:0xd85c7436c3297ec1",
+    "place_id": "ChIJGVcwlKb9YjkRwX4pwzZ0XNg",
+    "title": "Collectors office",
+    "address": "PVC4+W5R, Netaji Subhash Marg, Martand Chowk, Indore, Madhya Pradesh 452007",
+    "website": "",
+    "rating": 4.9,
+    "reviews": 9,
+    "category": "District government office",
+    "has_hours": false,
+    "unclaimed": true,
+    "lat": 22.7223608,
+    "lng": 75.8553921,
+    "found_by": "Collector Office Indore",
+    "search_id": "6b1bb7a1311b6539daa4ce71",
+    "match": {
+     "office_id": "col-indore",
+     "evidence": [
+      "pin"
+     ],
+     "reasons": [
+      "same PIN 452007"
+     ],
+     "role": "office"
+    },
+    "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJGVcwlKb9YjkRwX4pwzZ0XNg"
+   },
+   "other_listings": [],
+   "reach": {
+    "score": 0,
+    "basis": "4 of 6 checks",
+    "checks": [
+     {
+      "id": "phone",
+      "label": "Google Maps shows a phone number",
+      "max_points": 25,
+      "passed": false,
+      "detail": "No phone on the listing citizens find first.",
+      "points": 0
+     },
+     {
+      "id": "own_number",
+      "label": "The number shown is the office's own",
+      "max_points": 20,
+      "passed": null,
+      "detail": "No number shown to check.",
+      "points": 0
+     },
+     {
+      "id": "website",
+      "label": "Links to a government website",
+      "max_points": 10,
+      "passed": false,
+      "detail": "No website on the listing.",
+      "points": 0
+     },
+     {
+      "id": "hours",
+      "label": "Shows opening hours",
+      "max_points": 10,
+      "passed": false,
+      "detail": "No hours on the listing.",
+      "points": 0
+     },
+     {
+      "id": "claimed",
+      "label": "Managed by its owner on Google",
+      "max_points": 10,
+      "passed": false,
+      "detail": "Google marks it unclaimed: no verified owner manages the listing.",
+      "points": 0
+     },
+     {
+      "id": "gets_through",
+      "label": "No review in the last 2 years reports failing to get through by phone",
+      "max_points": 25,
+      "passed": null,
+      "detail": "0 reviews mention phones or calls (at least 3 needed to pass).",
+      "points": 0
+     }
+    ]
+   },
+   "sample_size": 9,
+   "window_reviews": 0,
+   "span": [
+    "2022-09-17",
+    "2025-04-29"
+   ],
+   "enough_evidence": false,
+   "problem_reviews": 0,
+   "positive_reviews": 0,
+   "sampled": true,
+   "searched_individually": true,
+   "citizen_checked": true,
+   "issues": [
+    {
+     "category": "unreachable",
+     "label": "Can't reach them by phone",
+     "polarity": "problem",
+     "count": 0,
+     "of": 0,
+     "quotes": []
+    },
+    {
+     "category": "bribe",
+     "label": "Bribe demanded or paid",
+     "polarity": "problem",
+     "count": 0,
+     "of": 0,
+     "quotes": []
+    },
+    {
+     "category": "tout",
+     "label": "Agents or brokers involved",
+     "polarity": "problem",
+     "count": 0,
+     "of": 0,
+     "quotes": []
+    },
+    {
+     "category": "delay",
+     "label": "Waits beyond the promised time",
+     "polarity": "problem",
+     "count": 0,
+     "of": 0,
+     "quotes": []
+    },
+    {
+     "category": "staff",
+     "label": "Staff absent, rude or unhelpful",
+     "polarity": "problem",
+     "count": 0,
+     "of": 0,
+     "quotes": []
+    },
+    {
+     "category": "portal",
+     "label": "Portal, server or website failures",
+     "polarity": "problem",
+     "count": 0,
+     "of": 0,
+     "quotes": []
+    },
+    {
+     "category": "closed",
+     "label": "Closed or not keeping its hours",
+     "polarity": "problem",
+     "count": 0,
+     "of": 0,
+     "quotes": []
+    },
+    {
+     "category": "queue",
+     "label": "Long queues and waiting",
+     "polarity": "problem",
+     "count": 0,
+     "of": 0,
+     "quotes": []
+    },
+    {
+     "category": "helpful",
+     "label": "Helpful, quick service",
+     "polarity": "positive",
+     "count": 0,
+     "of": 0,
+     "quotes": []
+    }
+   ],
+   "breaches": [],
+   "agent_waits": [],
+   "older_breaches": 0,
+   "ai_overview": null,
+   "ai_mode": null,
+   "citizen_search": {
+    "query": "Collector Office, Indore phone number",
+    "search_id": "6b1bb7c11f56fa751d7a28ee",
+    "numbers": [
+     {
+      "phone": "",
+      "display": "0731 246 2027",
+      "kind": "landline",
+      "surface": "knowledge_graph",
+      "source": "Collector office indore",
+      "verdict": "not in the directory",
+      "detail": "not in the official directory"
+     },
+     {
+      "phone": "+917312449111",
+      "display": "0731 244 9111",
+      "kind": "landline",
+      "surface": "snippet",
+      "source": "indiacustomercare.com",
+      "verdict": "this office",
+      "detail": "in the official directory for this office"
+     }
+    ]
+   },
+   "bing": null,
+   "trail": [
+    {
+     "engine": "google_maps",
+     "purpose": "Maps search for this office: \"Collector Office, Indore, Indore\"",
+     "search_id": "6b1bb7a412ba365a20597605",
+     "searched_at": "2026-12-11 08:43 UTC"
+    },
+    {
+     "engine": "google_maps_reviews",
+     "purpose": "Newest reviews of its listing",
+     "search_id": "6b1bb7a8b76e3d41217e6df2",
+     "searched_at": "2026-12-11 08:43 UTC"
+    },
+    {
+     "engine": "google",
+     "purpose": "Google Search, as a citizen: \"Collector Office, Indore phone number\"",
+     "search_id": "6b1bb7c11f56fa751d7a28ee",
+     "searched_at": "2026-12-11 08:43 UTC"
+    },
+    {
+     "engine": "google_ai_overview",
+     "purpose": "Google's AI Overview for that search",
+     "search_id": "",
+     "searched_at": ""
+    }
+   ],
+   "busy": null
+  },
+  {
+   "id": "zp-indore",
+   "code": "",
+   "name": "Zila Panchayat Office, Indore",
+   "display_name": "Zila Panchayat Office, Indore",
+   "office_type": "collectorate",
+   "aliases": [
+    "Zila Panchayat",
+    "CEO ZP Indore",
+    "Jila Panchayat"
+   ],
+   "kind": "Zila Panchayat",
+   "address": "CEO Zila Panchayat, Indore, Madhya Pradesh",
+   "pincode": "",
+   "email": "ceozpind@mp.gov.in",
+   "source_url": "https://indore.nic.in/en/about-district/whos-who/",
+   "notes": [
+    "Verified from indore.nic.in Who's Who (page last updated 24.09.2024). Exact postal address and building coordinates await manual verification."
+   ],
+   "official_phones": [
+    {
+     "display": "0731 236 3115",
+     "label": "landline",
+     "tel": "+917312363115"
+    }
+   ],
+   "listing": {
+    "data_id": "0x3962fd06eeb0f261:0x301d2f7aa7c78fdd",
+    "place_id": "ChIJYfKw7gb9YjkR3Y_Hp3ovHTA",
+    "title": "Zila Panchayat Office",
+    "address": "1, Collectorate Rd, Nai Duniya, Moti Tabela, Indore, Madhya Pradesh 452007",
+    "website": "",
+    "rating": 3.5,
+    "reviews": 6,
+    "category": "Local government office",
+    "has_hours": false,
+    "unclaimed": true,
+    "lat": 22.708028199999998,
+    "lng": 75.85361619999999,
+    "found_by": "Zila Panchayat Office, Indore, Indore",
+    "search_id": "6b1bb7a365595642361bd7ac",
+    "match": {
+     "office_id": "zp-indore",
+     "evidence": [
+      "title"
+     ],
+     "reasons": [
+      "title mentions Zila Panchayat"
+     ],
+     "role": "office"
+    },
+    "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJYfKw7gb9YjkR3Y_Hp3ovHTA"
+   },
+   "other_listings": [],
+   "reach": {
+    "score": 0,
+    "basis": "4 of 6 checks",
+    "checks": [
+     {
+      "id": "phone",
+      "label": "Google Maps shows a phone number",
+      "max_points": 25,
+      "passed": false,
+      "detail": "No phone on the listing citizens find first.",
+      "points": 0
+     },
+     {
+      "id": "own_number",
+      "label": "The number shown is the office's own",
+      "max_points": 20,
+      "passed": null,
+      "detail": "No number shown to check.",
+      "points": 0
+     },
+     {
+      "id": "website",
+      "label": "Links to a government website",
+      "max_points": 10,
+      "passed": false,
+      "detail": "No website on the listing.",
+      "points": 0
+     },
+     {
+      "id": "hours",
+      "label": "Shows opening hours",
+      "max_points": 10,
+      "passed": false,
+      "detail": "No hours on the listing.",
+      "points": 0
+     },
+     {
+      "id": "claimed",
+      "label": "Managed by its owner on Google",
+      "max_points": 10,
+      "passed": false,
+      "detail": "Google marks it unclaimed: no verified owner manages the listing.",
+      "points": 0
+     },
+     {
+      "id": "gets_through",
+      "label": "No review in the last 2 years reports failing to get through by phone",
+      "max_points": 25,
+      "passed": null,
+      "detail": "0 reviews mention phones or calls (at least 3 needed to pass).",
+      "points": 0
+     }
+    ]
+   },
+   "sample_size": 6,
+   "window_reviews": 0,
+   "span": [
+    "2020-10-21",
+    "2025-11-25"
+   ],
+   "enough_evidence": false,
+   "problem_reviews": 0,
+   "positive_reviews": 0,
+   "sampled": true,
+   "searched_individually": true,
+   "citizen_checked": false,
+   "issues": [
+    {
+     "category": "unreachable",
+     "label": "Can't reach them by phone",
+     "polarity": "problem",
+     "count": 0,
+     "of": 0,
+     "quotes": []
+    },
+    {
+     "category": "bribe",
+     "label": "Bribe demanded or paid",
+     "polarity": "problem",
+     "count": 0,
+     "of": 0,
+     "quotes": []
+    },
+    {
+     "category": "tout",
+     "label": "Agents or brokers involved",
+     "polarity": "problem",
+     "count": 0,
+     "of": 0,
+     "quotes": []
+    },
+    {
+     "category": "delay",
+     "label": "Waits beyond the promised time",
+     "polarity": "problem",
+     "count": 0,
+     "of": 0,
+     "quotes": []
+    },
+    {
+     "category": "staff",
+     "label": "Staff absent, rude or unhelpful",
+     "polarity": "problem",
+     "count": 0,
+     "of": 0,
+     "quotes": []
+    },
+    {
+     "category": "portal",
+     "label": "Portal, server or website failures",
+     "polarity": "problem",
+     "count": 0,
+     "of": 0,
+     "quotes": []
+    },
+    {
+     "category": "closed",
+     "label": "Closed or not keeping its hours",
+     "polarity": "problem",
+     "count": 0,
+     "of": 0,
+     "quotes": []
+    },
+    {
+     "category": "queue",
+     "label": "Long queues and waiting",
+     "polarity": "problem",
+     "count": 0,
+     "of": 0,
+     "quotes": []
+    },
+    {
+     "category": "helpful",
+     "label": "Helpful, quick service",
+     "polarity": "positive",
+     "count": 0,
+     "of": 0,
+     "quotes": []
+    }
+   ],
+   "breaches": [],
+   "agent_waits": [],
+   "older_breaches": 0,
+   "ai_overview": null,
+   "ai_mode": null,
+   "citizen_search": null,
+   "bing": null,
+   "trail": [
+    {
+     "engine": "google_maps",
+     "purpose": "Maps search for this office: \"Zila Panchayat Office, Indore, Indore\"",
+     "search_id": "6b1bb7a365595642361bd7ac",
+     "searched_at": "2026-12-11 08:43 UTC"
+    },
+    {
+     "engine": "google_maps_reviews",
+     "purpose": "Newest reviews of its listing",
+     "search_id": "6b1bb7ad10ceed64949ff10e",
+     "searched_at": "2026-12-11 08:43 UTC"
+    }
+   ],
+   "busy": null
+  }
+ ],
+ "timelines": [],
+ "appeals": null,
+ "helpline": "",
+ "grievance": null,
+ "unmatched": [
+  {
+   "title": "Collector office indore",
+   "why": "Google lists it as 'City government office'"
+  },
+  {
+   "title": "MQWP+VC8 जिला पंचायत",
+   "why": "Google lists it as 'Building'"
+  }
+ ],
+ "lookalikes": [],
+ "sweep": [
+  {
+   "engine": "google_maps",
+   "purpose": "Maps sweep: \"Collector Office Indore\"",
+   "search_id": "6b1bb7a1311b6539daa4ce71",
+   "searched_at": "2026-12-11 08:43 UTC"
+  },
+  {
+   "engine": "google_maps",
+   "purpose": "Maps sweep: \"Zila Panchayat Indore\"",
+   "search_id": "6b1bb7a25393810edab6f38a",
+   "searched_at": "2026-12-11 08:43 UTC"
+  }
+ ],
+ "searches_by_engine": {
+  "google_maps": 4,
+  "google_maps_reviews": 2,
+  "google": 1,
+  "google_ai_overview": 1,
+  "google_ai_mode": 0
+ },
+ "searches": 8
+}

@@ -9,8 +9,8 @@ import { cn } from "../lib/ui";
 export const GLOSSARY = {
   rto: "Regional Transport Office: the government office that issues driving licences and registers vehicles.",
   subregistrar: "Sub-registrar office: the government office that registers property sales, marriages and other documents.",
-  charter: "Passport offices are run by the central government, so the Sakala law doesn't cover them. The Ministry of External Affairs' Citizen's Charter sets their time limits, counted from the day complete documents are received.",
-  sakala: "Karnataka's Sakala Services Act (2011) sets a legal deadline for many public services, most of them in working days.",
+  charter: "Passport offices are run by the central government (Ministry of External Affairs). Their Citizen's Charter sets time limits counted from the day complete documents are received, excluding police verification where required.",
+  sakala: "Madhya Pradesh's Lok Seva Guarantee Act (2010) sets legally notified deadlines for covered public services, most of them in working days (mpedistrict.gov.in). Unverified department timelines are never guessed or copied from other states.",
   working: "Days the office is open: not Sundays, the 2nd and 4th Saturdays or public holidays. Kal Aana's counts skip the first two but not holidays, so they can run a little high.",
   listing: "An office's page on Google Maps: its address, hours, phone number and reviews.",
   overview: "The AI-written answer Google shows above the search results.",

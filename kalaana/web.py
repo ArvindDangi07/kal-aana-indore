@@ -44,20 +44,15 @@ from . import ask, chat, reader, views
 log = logging.getLogger("kalaana.web")
 BUILD: Final = Path(__file__).resolve().parent / "static" / "app"
 
-DESCRIPTION: Final = """What Bengaluru's public offices promise (their own phone numbers, and the working days the law gives
-them for each service) against what citizens find on Google: Maps listings, Google's AI answers, Bing Maps and reviews,
-collected through 628 SerpApi searches. Every page of [kal-aana.gradestone.in](https://kal-aana.gradestone.in) is drawn
-from these endpoints.
+DESCRIPTION: Final = """What Indore's public offices promise (official contact numbers and notified service timelines) against
+what citizens actually find and report across Madhya Pradesh government directories, Google Maps, Google AI answers,
+Bing Maps, and public reviews.
 
-- **No key, no sign-in.** The data endpoints are read-only and answer from the committed snapshot (data as of
-  October 8, 2026), so they cost nothing and never call SerpApi.
-- **Office ids** look like `rto-ka05`, `sro-jayanagara` or `psk-lalbagh`; `/api/overview` lists every one.
-- **The chat** streams server-sent events. When a model answers, each visitor gets 20 questions per 10 minutes, and
-  live searches are rationed separately; a busy limit returns 429.
-- **Nothing is stored.** Questions and conversations are not kept or logged.
-- **For AI assistants**, the same tools run as an MCP server: `https://kalaana-mcp.gradestone.in/mcp`.
-
-Code and setup: [github.com/tahcin/kal-aana](https://github.com/tahcin/kal-aana)."""
+- **No key, no sign-in.** Read-only data endpoints answer from the committed Indore snapshots in `data/snapshot/`.
+- **Office ids** look like `rto-mp09`, `sro-indore-dr`, `psk-indore`, `rpo-bhopal`, `col-indore`, `zp-indore`, or `imc-indore`; `/api/overview` lists every one.
+- **The chat** streams server-sent events. When a model answers, each visitor gets 20 questions per 10 minutes, and live searches are rationed separately.
+- **Nothing is stored.** Questions and conversations stay in the visitor's browser tab.
+- **For AI assistants**, the same 12 tools run as an MCP server (`kalaana-mcp`)."""
 
 TAGS: Final = [
     {"name": "Data", "description": "Read-only views of the snapshot: every office, one office in full, the method's "
@@ -68,12 +63,11 @@ TAGS: Final = [
                                     "simpler ask box that reads a problem into an office, a service and a date."},
 ]
 
-app = FastAPI(title="Kal Aana API", version="0.1.0", description=DESCRIPTION, openapi_tags=TAGS,
+app = FastAPI(title="Kal Aana Indore API", version="0.2.0", description=DESCRIPTION, openapi_tags=TAGS,
               docs_url=None, redoc_url=None, openapi_url="/api/openapi.json",
-              servers=[{"url": "https://kalaana-api.gradestone.in", "description": "The live API"},
-                       {"url": "/", "description": "This server"}],
+              servers=[{"url": "/", "description": "This server"}],
               license_info={"name": "MIT", "url": "https://github.com/tahcin/kal-aana/blob/main/LICENSE"},
-              contact={"name": "Kal Aana on GitHub", "url": "https://github.com/tahcin/kal-aana"})
+              contact={"name": "Kal Aana Indore", "url": "https://indore.nic.in/"})
 # When the pages are hosted apart from the API (Cloudflare), their origins are listed here so browsers may call it.
 if origins := [o.strip() for o in os.getenv("KALAANA_CORS", "").split(",") if o.strip()]:
     app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
@@ -81,7 +75,7 @@ if origins := [o.strip() for o in os.getenv("KALAANA_CORS", "").split(",") if o.
 # The reference page: Scalar, themed in the site's colours, reading /api/openapi.json. Pinned to a release, from a CDN.
 DOCS_PAGE: Final = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kal Aana API</title><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Kal Aana Indore API</title><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root { --scalar-font: "Inter", system-ui, sans-serif; }
   .light-mode { --scalar-background-1: #f8f3ea; --scalar-background-2: #fffdf9; --scalar-background-3: #efe7d9;
@@ -242,7 +236,7 @@ def overview() -> dict[str, Any]:
 
 
 @app.get("/api/story/{office_id}", tags=["Citizen tools"], summary="An office's story, with the citizen's own wait", responses={404: {"description": "No office with that id."}})
-def story(office_id: str = PathParam(description="An office id from `/api/overview`.", examples=["rto-ka05"]), service: str = Query("", description="A service id from the office type's time limits, e.g. `learners-licence`.", examples=["learners-licence"]),
+def story(office_id: str = PathParam(description="An office id from `/api/overview`.", examples=["col-indore"]), service: str = Query("", description="A service id from the office type's time limits, e.g. `passport-reissue`.", examples=["passport-reissue"]),
           applied: str = Query("", description="When the citizen applied, YYYY-MM-DD.", examples=["2026-09-18"])) -> dict[str, Any]:
     """The story card for one office. With `service` (and `applied`, YYYY-MM-DD), it also carries the visitor's own
     wait against that service's legal limit; nothing is stored."""
@@ -259,7 +253,7 @@ def story(office_id: str = PathParam(description="An office id from `/api/overvi
 
 
 @app.get("/api/office/{office_id}", tags=["Data"], summary="One office in full", responses={404: {"description": "No office with that id."}})
-def office(office_id: str = PathParam(description="An office id from `/api/overview`.", examples=["rto-ka05"])) -> dict[str, Any]:
+def office(office_id: str = PathParam(description="An office id from `/api/overview`.", examples=["col-indore"])) -> dict[str, Any]:
     """Everything known about one office: its directory entry and time limits, its Google Maps listing and listing
     score, what Google's AI Overview and AI Mode and Bing Maps showed, the reviews read and quotes by issue, possible
     statutory breaches, listings named like it, and every SerpApi search behind the page (with its search ID)."""
@@ -274,12 +268,13 @@ def office(office_id: str = PathParam(description="An office id from `/api/overv
 
 
 @app.get("/api/office/{office_id}/complaint", tags=["Citizen tools"], summary="A complaint letter about a late service", responses={404: {"description": "No office with that id."}})
-def complaint(office_id: str = PathParam(description="An office id from `/api/overview`.", examples=["rto-ka05"]), service: str = Query("", description="A service id from the office type's time limits, e.g. `learners-licence`.", examples=["learners-licence"]),
+def complaint(office_id: str = PathParam(description="An office id from `/api/overview`.", examples=["psk-indore"]), service: str = Query("", description="A service id from the office type's time limits, e.g. `passport-reissue`.", examples=["passport-reissue"]),
               applied: str = Query("", description="When the citizen applied, YYYY-MM-DD.", examples=["2026-09-18"]),
-              number: str = Query("", description="The application number, if the citizen has one.")) -> dict[str, Any]:
+              number: str = Query("", description="The application number, if the citizen has one."),
+              lang: str = Query("en", description="Letter language: `en` (English) or `hi` (Hindi).")) -> dict[str, Any]:
     """A draft letter to the officer the law names, counting the working days since `applied` against the service's
     limit, with the evidence and caveats. Kal Aana sends nothing: the citizen reads, edits and sends it."""
-    return views.complaint(office_id, service, applied, number)
+    return views.complaint(office_id, service, applied, number, lang=lang)
 
 
 @app.get("/api/method", tags=["Data"], summary="How accurate the review reader is")
@@ -290,7 +285,7 @@ def method() -> dict[str, Any]:
 
 
 @app.get("/api/snapshot", tags=["Data"], summary="The raw snapshot for one office type", responses={404: {"description": "No snapshot for that office type."}})
-def api_snapshot(office_type: str = Query("rto", description="`rto`, `subregistrar` or `passport`.", examples=["rto"])) -> dict[str, Any]:
+def api_snapshot(office_type: str = Query("rto", description="`rto`, `subregistrar`, `passport`, `collectorate` or `municipal`.", examples=["rto"])) -> dict[str, Any]:
     """The whole committed snapshot for one office type, as the pages and the MCP server read it: offices, official
     data, evidence and search IDs. Review quotes are masked."""
     if office_type not in views.office_types():
@@ -316,8 +311,8 @@ def _openapi() -> dict[str, Any]:
         return app.openapi_schema
     schema = get_openapi(title=app.title, version=app.version, description=app.description, routes=app.routes,
                          tags=app.openapi_tags, servers=app.servers, license_info=app.license_info, contact=app.contact)
-    examples = {"/api/overview": overview, "/api/office/{office_id}": lambda: office("rto-ka05"), "/api/method": method,
-                "/api/story/{office_id}": lambda: story("rto-ka05", "learners-licence", ""),
+    examples = {"/api/overview": overview, "/api/office/{office_id}": lambda: office("col-indore"), "/api/method": method,
+                "/api/story/{office_id}": lambda: story("psk-indore", "passport-reissue", ""),
                 "/api/snapshot": lambda: api_snapshot("passport")}
     for path, make in examples.items():
         try:

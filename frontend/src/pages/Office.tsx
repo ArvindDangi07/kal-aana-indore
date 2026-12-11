@@ -350,7 +350,7 @@ function ReviewsChapter({ data }: { data: OfficeDetail }) {
 const CHAPTERS = [["search", "Search"], ["listing", "Listing"], ["reviews", "Reviews"], ["how", "How we know"]] as const;
 
 export default function Office() {
-  const { id = "rto-ka05" } = useParams();
+  const { id = "col-indore" } = useParams();
   return <OfficeView key={id} id={id} />;  // a new office starts at the top, with its own animations
 }
 
@@ -405,7 +405,7 @@ function OfficeView({ id }: { id: string }) {
           <Reveal className="rounded-[var(--radius-panel)] border border-amber/30 bg-gradient-to-br from-amber-soft/70 to-card p-7 sm:p-10">
             <h2 className="serif text-[1.75rem] leading-tight tracking-[-0.02em] text-amber">Named like a {data.profile.short}, but not on the official list</h2>
             <p className="serif mt-3 max-w-3xl text-xl leading-snug text-ink-2">
-              {data.lookalikes_total} Google Maps listings in Bengaluru are named like a {data.profile.short} but aren't among the official offices listed above.
+              {data.lookalikes_total} Google Maps listings in Indore are named like a {data.profile.short} but aren't among the official offices listed above.
               The nearest to this one:
             </p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">

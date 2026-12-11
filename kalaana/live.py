@@ -44,7 +44,7 @@ CACHE: Final = DATA_DIR / "cache" / "live"  # gitignored
 FRESH_S: Final = 3600
 TIMEOUT_S: Final = 35  # a fresh Google search took up to 23 s in testing; past this, say it failed rather than hang
 RESULTS: Final = 6
-LOCATION: Final = "Bengaluru,Karnataka,India"
+LOCATION: Final = "Indore,Madhya Pradesh,India"
 _OFFICIAL: Final = re.compile(r"(?:[a-z0-9-]+\.)*(?:gov\.in|nic\.in)")  # matched against a whole, parsed host name
 _HOST: Final = re.compile(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+")
 _PHONE_LIKE: Final = re.compile(r"\+?\d(?:[\s().-]*\d){5,}")  # six or more digits, however written
@@ -240,8 +240,8 @@ def is_cached(tool: str, args: dict[str, Any]) -> bool:
 
 
 def search_web(query: str, official_only: bool = True) -> dict[str, Any]:
-    """A Google search from Bengaluru. With `official_only`, Google is asked for gov.in pages only (nic.in pages, such
-    as Sakala's, need `official_only=False`, and are still marked official)."""
+    """A Google search from Indore. With `official_only`, Google is asked for gov.in pages only (nic.in pages, such
+    as indore.nic.in, need `official_only=False`, and are still marked official)."""
     params = _web_params(query, official_only)
     query = params["q"]
     result, fresh = _search(params)

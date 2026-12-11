@@ -19,9 +19,10 @@ from zoneinfo import ZoneInfo
 from . import evaluate, refine, snapshot
 from .offices import OFFICE_TYPES
 
-CITY: Final = "Bengaluru"
+CITY: Final = "Indore"
 IST: Final = ZoneInfo("Asia/Kolkata")
-SAKALA_IN_FORCE: Final = date(2012, 4, 2)  # no application before the Act's services began can be under it
+ACT_IN_FORCE: Final = date(2010, 9, 25)  # MP Lok Sevaon Ke Pradan Ki Guarantee Adhiniyam, 2010 notified date
+SAKALA_IN_FORCE: Final = ACT_IN_FORCE  # alias kept for backward compatibility
 
 
 class NotFound(LookupError):
@@ -60,7 +61,7 @@ def find_office(office_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
 
 
 def phone_forms(display: str) -> list[str]:
-    """How a landline may be written in AI text: '080 2663 0989' -> '080-26630989', '+91-80-26630989'."""
+    """How a landline may be written in AI text: '0731 244 9111' -> '0731-2449111', '+91-731-2449111'."""
     digits = re.sub(r"\D", "", display)
     if not digits.startswith("0") or len(digits) != 11:
         return [display]
@@ -75,8 +76,8 @@ def ai_marks(office: dict[str, Any]) -> list[str]:
 
 
 def working_days_since(start: date, end: date) -> int:
-    """Working days after `start` up to `end`, skipping Sundays and the 2nd and 4th Saturdays
-    (Karnataka government holidays by rule). Public holidays are not skipped, so this is an upper bound."""
+    """Working days after `start` up to `end`, skipping Sundays and the 2nd and 4th Saturdays.
+    Public holidays are not skipped, so this is an upper bound."""
     days, day = 0, start
     while day < end:
         day += timedelta(days=1)
@@ -260,7 +261,9 @@ def takeaways(o: dict[str, Any], data: dict[str, Any], found: list[dict[str, Any
         count = ("one" if len(extra) == 1 else str(len(extra))) + (" more" if right else "")
         check += f" Further down the results, other websites list {count} of the department's numbers."
 
-    if k["reported_days"]:
+    if k["limit_days"] is None:
+        clock_line = "Verified statutory timelines for this department in Madhya Pradesh are awaiting official gazette verification."
+    elif k["reported_days"]:
         name = k["service"]
         service = "a " + name.removeprefix("Issue of ") if name.startswith("Issue of ") else "the " + name[0].lower() + name[1:]
         clock_line = (f"So one reviewer reports waiting about {k['reported_days']} working days for {service}, "
@@ -287,6 +290,11 @@ def clock(o: dict[str, Any], data: dict[str, Any]) -> dict[str, Any]:
                               f'{b["reported_working_days"]} working days.',
                 "link": b["quote"]["link"], "citation": b["citation"], "quote": b["quote"]["text"], "evidence": b["quote"]["evidence"],
                 "search_id": review_search_id(o, b["quote"]["sample"])}
+    if not data["timelines"]:
+        return {"service": "Statutory service timeline", "limit_days": None, "limit": "awaiting verification",
+                "reported_days": None, "citation": "",
+                "note": "Official MP Lok Seva Guarantee timelines for this department await verification from the official gazette PDF (mpedistrict.gov.in). Karnataka Sakala timelines are not reused.",
+                "terms": ""}
     t = data["timelines"][0]
     years = data["rules"]["recent_days"] // 365
     if not o["sampled"]:
@@ -450,8 +458,13 @@ def map_points() -> list[dict[str, Any]]:
     points = []
     for data, o in everything():
         listing = o["listing"] or {}
+        lat = listing.get("lat") if listing.get("lat") is not None else o.get("lat")
+        lng = listing.get("lng") if listing.get("lng") is not None else o.get("lng")
+        coords_source = "Google Maps" if listing.get("lat") is not None else o.get("coords_source", "")
+        coords_verified = True if listing.get("lat") is not None else bool(o.get("coords_verified", False))
         points.append({"id": o["id"], "label": label(o), "type": data["office_type"], "type_label": data["profile"]["short"],
-                       "lat": listing.get("lat"), "lng": listing.get("lng"), "status": maps_status(o), "ai": ai_status(o),
+                       "lat": lat, "lng": lng, "coords_verified": coords_verified, "coords_source": coords_source,
+                       "status": maps_status(o), "ai": ai_status(o),
                        "phone": listing.get("phone_display", ""), "score": o["reach"]["score"],
                        "unclaimed": bool(listing.get("unclaimed")), "reviews": listing.get("reviews", 0),
                        "mode": mode_status(o), "bing": bing_status(o)})
@@ -536,20 +549,21 @@ def your_wait(data: dict[str, Any], service: str, applied: str) -> dict[str, Any
             "overdue": status == "past", "status": status}
 
 
-def complaint(office_id: str, service: str = "", applied: str = "", number: str = "", today: date | None = None) -> dict[str, Any]:
-    """A complaint letter about a late service, to the officer the Sakala compendium names. The citizen
-    sends it themselves; nothing they type is stored."""
+def complaint(office_id: str, service: str = "", applied: str = "", number: str = "",
+              today: date | None = None, lang: str = "en") -> dict[str, Any]:
+    """A complaint letter about a late service, to the designated officer. Supports English ('en')
+    and Hindi ('hi'). The citizen reads, verifies, edits and sends it themselves; nothing is stored."""
     data, o = find_office(office_id)
     profile, appeals = data["profile"], data["appeals"] or {}
     law = profile.get("promise", "the law") == "the law"
-    act = profile.get("promise_name", "Karnataka Sakala Services Act, 2011")
+    act = profile.get("promise_name", "Madhya Pradesh Lok Seva Guarantee Act, 2010")
     grievance = data.get("grievance") or {}
     out: dict[str, Any] = {
         "office": {"id": o["id"], "label": label(o), "email": o["email"], "address": o["address"]},
         "timelines": [{"id": t["id"], "name": t["name"], "limit": t["limit"]} for t in data["timelines"]],
         "officer": profile["officer"], "department": profile["department"], "helpline": data["helpline"],
         "first_appeal": appeals.get("first_appeal", ""), "draft": None, "problem": None,
-        "promise_name": act, "grievance": grievance or None,
+        "promise_name": act, "grievance": grievance or None, "lang": lang if lang in ("en", "hi") else "en",
     }
     timeline = next((t for t in data["timelines"] if t["id"] == service), None)
     if not timeline:
@@ -560,7 +574,7 @@ def complaint(office_id: str, service: str = "", applied: str = "", number: str 
             applied_on = date.fromisoformat(applied)
         except ValueError:
             out["problem"] = "That date wasn't understood, so the letter leaves it out."
-    if applied_on and not SAKALA_IN_FORCE <= applied_on <= today:
+    if applied_on and not ACT_IN_FORCE <= applied_on <= today:
         out["problem"], applied_on = "That date is in the future or too old to be covered, so the letter leaves it out.", None
     elapsed = working_days_since(applied_on, today) if applied_on else None
     overdue = elapsed is not None and elapsed > timeline["days"]
@@ -569,37 +583,63 @@ def complaint(office_id: str, service: str = "", applied: str = "", number: str 
     number = re.sub(r"[\r\n]+", " ", number).strip()[:40]
     name = f"{o['name']} ({o['code']})" if o["code"] else o["display_name"]
     page = f", page {timeline['page']}" if timeline.get("page") else ""
-    to = next((x for x in data["offices"] if x["id"] == grievance.get("complaint_to")), o)  # passports: the RPO
-    regarding = [f"Regarding my application at {name}", ""] if to is not o else []
-    lines = [
-        "To", f"The {profile['officer']}", to["name"] if to is not o else name, to["address"],
-        grievance.get("complaint_email") or to["email"], "",
-        f'Subject: {"Delay in" if overdue else "Status of my application for"} "{timeline["name"]}"'
-        + (f" (application {number})" if number else "") + f", under the {act}", "",
-        *regarding,
-        "Sir/Madam,", "",
-        f'I applied for the service "{timeline["name"]}"' + (f" on {applied_on.strftime('%d %B %Y')}" if applied_on else "")
-        + (f" (application number {number})" if number else "") + (
-            f". Under the {act}, this service is to be provided within {timeline['limit']} (Sakala Service Compendium, "
-            f"05-05-2026{page})." if law else
-            f". The {act} commits to providing this service within {timeline['limit']}"
-            + (f", {timeline['condition']}" if timeline.get("condition") else ", from the receipt of complete documentation")
-            + (f", excluding the {timeline['excludes']}" if timeline.get("excludes") else "") + "."), "",
-    ]
-    if overdue:
-        lines += [f"About {elapsed} working days have passed since I applied, and my application has not been disposed of.", ""]
-    elif uncertain:
-        lines += [f"About {elapsed} working days have passed since I applied (including any {timeline['excludes']}), and my "
-                  "application has not been disposed of.", ""]
-    lines += ["I request you to dispose of my application without further delay, or to tell me in writing what is pending "
-              "from my side.", ""]
-    if not law and grievance:
-        lines += [f"If this is not resolved, I will raise it through the Passport Seva grievance channels "
-                  f"({', '.join(grievance.get('portals', []))}).", ""]
-    if appeals.get("first_appeal"):
-        lines += [f"The Sakala Service Compendium lists the {appeals['first_appeal']} as the authority for a first appeal "
-                  "if a service is not provided in time.", ""]
-    lines += ["Yours faithfully,", "[Your name]", "[Your phone number and address]", "[Date]"]
+    to = next((x for x in data["offices"] if x["id"] == grievance.get("complaint_to")), o)  # passports: RPO Bhopal
+    to_email = grievance.get("complaint_email") or to["email"] or "[Official email — please confirm]"
+    to_name = to["name"] if to is not o else name
+    if out["lang"] == "hi":
+        regarding_hi = [f"संदर्भ: {name} में जमा किया गया मेरा आवेदन", ""] if to is not o else []
+        lines = [
+            "प्रति,", f"{profile['officer']}", to_name, to["address"], to_email, "",
+            f'विषय: "{timeline["name"]}" ' + ("में विलंब के संबंध में शिकायत" if overdue else "के आवेदन की स्थिति के संबंध में")
+            + (f" (आवेदन क्रमांक: {number})" if number else "") + f" — {act}", "",
+            *regarding_hi,
+            "महोदय/महोदया,", "",
+            f'मैंने "{timeline["name"]}" सेवा के लिए'
+            + (f" दिनांक {applied_on.strftime('%d-%m-%Y')} को" if applied_on else "")
+            + (f" (आवेदन क्रमांक: {number})" if number else "")
+            + f" आवेदन किया था। {act} के अंतर्गत निर्धारित समय-सीमा {timeline['limit']} है"
+            + (f" ({timeline['excludes']} को छोड़कर)" if timeline.get("excludes") else "") + "।", "",
+        ]
+        if overdue:
+            lines += [f"आवेदन किए लगभग {elapsed} कार्यदिवस बीत चुके हैं और अभी तक मेरा आवेदन निराकृत नहीं हुआ है।", ""]
+        elif uncertain:
+            lines += [f"आवेदन किए लगभग {elapsed} कार्यदिवस बीत चुके हैं (इसमें {timeline['excludes']} शामिल हो सकता है)।", ""]
+        lines += ["कृपया मेरे आवेदन का शीघ्र निराकरण करें अथवा लंबित कारण लिखित में सूचित करें।", ""]
+        if not law and grievance:
+            lines += [f"समाधान न होने पर मैं इसे Passport Seva शिकायत पोर्टल ({', '.join(grievance.get('portals', []))}) पर दर्ज करूंगा/करूंगी।", ""]
+        else:
+            lines += ["आप मध्य प्रदेश सीएम हेल्पलाइन 181 (cmhelpline.mp.gov.in) पर भी अपनी शिकायत दर्ज करा सकते हैं।", ""]
+        lines += ["भवदीय/भवदीया,", "[आपका नाम]", "[आपका मोबाइल नंबर व पता]", "[दिनांक]"]
+    else:
+        regarding = [f"Regarding my application at {name}", ""] if to is not o else []
+        lines = [
+            "To", f"The {profile['officer']}", to_name, to["address"],
+            to_email, "",
+            f'Subject: {"Delay in" if overdue else "Status of my application for"} "{timeline["name"]}"'
+            + (f" (application {number})" if number else "") + f", under the {act}", "",
+            *regarding,
+            "Sir/Madam,", "",
+            f'I applied for the service "{timeline["name"]}"' + (f" on {applied_on.strftime('%d %B %Y')}" if applied_on else "")
+            + (f" (application number {number})" if number else "") + (
+                f". Under the {act}, this service is to be provided within {timeline['limit']}"
+                f"{page}." if law else
+                f". The {act} commits to providing this service within {timeline['limit']}"
+                + (f", {timeline['condition']}" if timeline.get("condition") else ", from the receipt of complete documentation")
+                + (f", excluding the {timeline['excludes']}" if timeline.get("excludes") else "") + "."), "",
+        ]
+        if overdue:
+            lines += [f"About {elapsed} working days have passed since I applied, and my application has not been disposed of.", ""]
+        elif uncertain:
+            lines += [f"About {elapsed} working days have passed since I applied (including any {timeline['excludes']}), and my "
+                      "application has not been disposed of.", ""]
+        lines += ["I request you to dispose of my application without further delay, or to tell me in writing what is pending "
+                  "from my side.", ""]
+        if not law and grievance:
+            lines += [f"If this is not resolved, I will raise it through the Passport Seva grievance channels "
+                      f"({', '.join(grievance.get('portals', []))}).", ""]
+        if appeals.get("first_appeal"):
+            lines += [f"The designated authority for a first appeal under the {act} is the {appeals['first_appeal']}.", ""]
+        lines += ["Yours faithfully,", "[Your name]", "[Your phone number and address]", "[Date]"]
     out["office"]["email"] = grievance.get("complaint_email") or to["email"]
     out["draft"] = {"service": timeline["name"], "limit": timeline["limit"], "limit_days": timeline["days"], "uncertain": uncertain,
                     "excludes": timeline.get("excludes", ""),

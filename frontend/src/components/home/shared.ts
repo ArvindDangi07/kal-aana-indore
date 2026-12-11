@@ -3,10 +3,10 @@ import { Bike, MapPin, MessageSquareWarning, Plane } from "lucide-react";
 import type { OfficeSummary } from "../../lib/api";
 
 export const EXAMPLES = [
-  { q: "Applied for my learner's licence at RTO South 3 weeks ago, still waiting", topic: "Learner's licence", icon: Bike },
-  { q: "How do I reach the Jayanagar sub-registrar office?", topic: "Reach an office", icon: MapPin },
-  { q: "Are agents or bribes reported at the Varthur sub-registrar office?", topic: "Agents and bribes", icon: MessageSquareWarning },
-  { q: "Passport re-issue at PSK Lalbagh, applied on 10 September", topic: "Passport re-issue", icon: Plane },
+  { q: "Indore RTO ka phone number kya hai?", topic: "Indore RTO (MP-09)", icon: Bike },
+  { q: "Collector office Indore se contact kaise karein?", topic: "Collectorate", icon: MapPin },
+  { q: "District Registrar Indore phone number", topic: "Sub-Registrar", icon: MessageSquareWarning },
+  { q: "Indore Passport Seva Kendra ka address kya hai?", topic: "Passport (PSK)", icon: Plane },
 ];
 
 /** Focus without scrolling, and only where there's a real keyboard: on a phone it would pop the keyboard over the page. */

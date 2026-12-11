@@ -36,15 +36,16 @@ META_KEYS: Final = frozenset({
 })
 OFFICE_KEYS: Final = frozenset({
     "id", "name", "code", "kind", "group", "address", "email", "fax", "source_url", "note", "name_note",
-    "published_errors", "aliases", *PHONE_FIELDS,
+    "published_errors", "aliases", "lat", "lng", "coords_verified", "coords_source", "verification_status",
+    *PHONE_FIELDS,
 })
 HELPLINE_KEYS: Final = frozenset({"id", "name", "phone", "hours", "source_url"})
 SERVICE_KEYS: Final = frozenset({
     "id", "office_type", "name", "days", "unit", "page", "condition", "excludes", "source_url",
 })
 
-# A 6-digit PIN starting with 5 (Karnataka and Andhra/Telangana) as the last number in an address.
-_PINCODE = re.compile(r"(?<!\d)(5\d{2})\s?(\d{3})(?!\d)")
+# A 6-digit Indian PIN code (4xx MP/MH, 5xx KA/AP/TS, 6xx TN/KL, etc.) as the last number in an address.
+_PINCODE = re.compile(r"(?<!\d)([456]\d{2})\s?(\d{3})(?!\d)")
 
 
 class OfficialDataError(ValueError):
@@ -72,6 +73,11 @@ class Office:
     phones: tuple[ListedPhone, ...] = ()
     notes: tuple[str, ...] = ()
     aliases: tuple[str, ...] = ()  # ours, not the source's: other spellings used on Google Maps
+    lat: float | None = None
+    lng: float | None = None
+    coords_verified: bool = False
+    coords_source: str = ""
+    verification_status: str = "verified"
 
     @property
     def pincode(self) -> str:
@@ -189,6 +195,11 @@ def _office(row: Mapping[str, Any], meta: Mapping[str, Any], where: str) -> Offi
             phones=_listed_phones(row, where),
             notes=tuple(notes),
             aliases=tuple(row.get("aliases", [])),
+            lat=float(row["lat"]) if "lat" in row else None,
+            lng=float(row["lng"]) if "lng" in row else None,
+            coords_verified=bool(row.get("coords_verified", False)),
+            coords_source=row.get("coords_source", ""),
+            verification_status=row.get("verification_status", "verified"),
         )
     except KeyError as e:
         raise OfficialDataError(f"{where}: missing {e.args[0]}") from None

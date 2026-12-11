@@ -2,8 +2,8 @@
 the service, when they applied and what they need, then answers from the snapshot.
 
 The reading is done by rules (tested, offline, free). Every field it fills is checked against the data:
-an office must exist, a service must be one with a Sakala timeline, a date can't be in the future.
-Kal Aana stores and logs nothing the person types (a configured model reader receives it to read it).
+an office must exist, a service must be one with a verified timeline, a date can't be in the future.
+Kal Aana Indore stores and logs nothing the person types (a configured model reader receives it to read it).
 """
 
 from __future__ import annotations
@@ -46,10 +46,11 @@ SERVICES: Final[list[tuple[str, re.Pattern[str]]]] = [(sid, re.compile(p, re.I))
                               r"registration of (a |my )?document"),
 ]]
 INTENTS: Final[list[tuple[Intent, re.Pattern[str]]]] = [
-    ("report", re.compile(r"bribe|\bagent|broker|middle ?man|extra money|asked (for )?money|lanch", re.I)),
+    ("report", re.compile(r"bribe|\bagent|broker|middle ?man|extra money|asked (for )?money|lanch|rishwat|rishvat|dalal", re.I)),
     ("late", re.compile(r"\blate\b|delay|pending|waiting|\bstuck\b|not (yet )?(received|approved|come|got|issued|done)|"
-                        r"still (not|no|nothing|waiting)|no approval|\batk[ae]\b|nahi (aaya|aayi|mila|mili)|haven'?t (got|received)|no (update|response)|complain|overdue", re.I)),
-    ("reach", re.compile(r"number|phone|call|contact|reach|email|helpline|address|where is|timing|open", re.I)),
+                        r"still (not|no|nothing|waiting)|no approval|\batk[ae]\b|nahi (aaya|aayi|mila|mili)|"
+                        r"bahut din|zyada din|haven'?t (got|received)|no (update|response)|complain|shikayat|overdue", re.I)),
+    ("reach", re.compile(r"number|phone|call|contact|reach|email|helpline|address|pata|kahan|where is|timing|open", re.I)),
 ]
 _MONTHS: Final = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], start=1)}
@@ -75,6 +76,11 @@ _SCRIPT_WORDS: Final = [(re.compile(p), en) for p, en in [
     (r"विवाह|शादी|ಮದುವೆ|ವಿವಾಹ", "marriage"), (r"ऋणभार|ಋಣಭಾರ", "encumbrance"),
     (r"साउथ|दक्षिण|ಸೌತ್|ದಕ್ಷಿಣ", "south"), (r"नॉर्थ|उत्तर|ನಾರ್ತ್|ಉತ್ತರ", "north"), (r"ईस्ट|पूर्व|ಈಸ್ಟ್|ಪೂರ್ವ", "east"),
     (r"वेस्ट|पश्चिम|ವೆಸ್ಟ್|ಪಶ್ಚಿಮ", "west"), (r"सेंट्रल|ಸೆಂಟ್ರಲ್", "central"),
+    (r"इंदौर", "Indore"), (r"कलेक्टरेट|कलेक्टर", "collectorate"), (r"नगर\s?निगम", "nagar nigam"),
+    (r"जिला\s?पंजीयक", "district registrar"), (r"जिला\s?पंचायत", "zila panchayat"),
+    (r"मोती\s?तबेला", "Moti Tabela"), (r"नायता\s?मुंडला", "Nayta Mundla"), (r"निपानिया", "Nipania"),
+    (r"भोपाल", "Bhopal"), (r"शिकायत", "complaint"), (r"पता|कहाँ|कहां", "address"),
+    (r"एमपी[- ]?0?9|एम\.?पी\.?\s?0?9", "MP-09"),
     (r"ಯಲಹಂಕ|येलहंका", "Yelahanka"), (r"ಜಯನಗರ|जयनगर", "Jayanagar"), (r"ಕೋರಮಂಗಲ|कोरमंगला", "Koramangala"),
     (r"ಲಾಲ್‌?ಬಾಗ್|लालबाग", "Lalbagh"), (r"ವೈಟ್‌?ಫೀಲ್ಡ್|व्हाइटफील्ड", "Whitefield"), (r"ಜಾಲಹಳ್ಳಿ|जालाहल्ली", "Jalahalli"),
     (r"ರಾಜಾಜಿನಗರ|राजाजीनगर", "Rajajinagar"), (r"ಇಂದಿರಾನಗರ|इंदिरानगर", "Indiranagar"), (r"ಬಸವನಗುಡಿ|बसवनगुडी", "Basavanagudi"),

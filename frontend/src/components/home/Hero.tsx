@@ -14,7 +14,7 @@ import { cn } from "../../lib/ui";
 const Scene = lazy(() => import("./hero/Scene"));
 
 const ease = [0.16, 1, 0.3, 1] as const;
-const LINES = ["Namaskara,", "Bengaluru"];
+const LINES = ["Namaste,", "Indore"];
 const SWIRL_MS = 620;
 
 /** WebGL2 is what three needs; checked once, before any of its code is fetched. */

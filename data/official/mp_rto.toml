@@ -1,0 +1,27 @@
+# Regional Transport Office serving Indore, Madhya Pradesh.
+# Official portal: https://transport.mp.gov.in/ (returned HTTP 403 to automated probes on 2026-12-11).
+# Under our strict verification policy, third-party aggregator phone numbers and emails are NOT
+# published as verified official facts until confirmed directly on transport.mp.gov.in or in person.
+
+[meta]
+office_type = "rto"
+source_url = "https://transport.mp.gov.in/"
+source_name = "Transport Department, Government of Madhya Pradesh"
+fetched = 2026-12-11
+city = "Indore"
+
+[[office]]
+id = "rto-mp09"
+code = "MP-09"
+name = "Regional Transport Office, Indore (MP-09)"
+kind = "RTO"
+group = "Indore Division"
+address = "Nayta Mundla, Palda Main Road, Indore, Madhya Pradesh 452020"
+source_url = "https://transport.mp.gov.in/"
+verification_status = "needs_verification"
+lat = 22.6649584
+lng = 75.9157114
+coords_verified = false
+coords_source = "OpenStreetMap Nominatim (locality: Nayta Mundla Bypass Square, Indore)"
+note = "Awaiting direct verification of official landline, mobile, email, and exact building coordinates because transport.mp.gov.in returned HTTP 403 to automated access on 2026-12-11. Coordinates mark Nayta Mundla locality, not the exact RTO gate."
+aliases = ["Indore RTO", "MP09", "MP 09", "MP-09", "Nayta Mundla", "Palda"]

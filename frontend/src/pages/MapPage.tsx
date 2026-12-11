@@ -249,7 +249,7 @@ export default function MapPage() {
   // flashes a blank style, jumps to a new view or drops dots in mid-move. It then fades in on its first full frame.
   const ready = !!data && (!!base || tilesFailed);
   const initialView = useMemo(() => {
-    if (!points.length) return { longitude: 77.6, latitude: 12.97, zoom: 10.3, pitch: 30 };
+    if (!points.length) return { longitude: 75.8577, latitude: 22.7196, zoom: 11.2, pitch: 25 };
     const lngs = points.map((p) => p.lng!), lats = points.map((p) => p.lat!);
     return { bounds: [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]] as [[number, number], [number, number]],
       fitBoundsOptions: { padding: pad(false) }, pitch: 30 };
@@ -296,7 +296,7 @@ export default function MapPage() {
 
   const panelHead = (
     <>
-      <h1 className="headline text-[1.5rem] leading-[1.05] md:text-[2.1rem]">What Google Maps shows for {data ? `${data.points.length} Bengaluru offices` : "each office"}.</h1>
+      <h1 className="headline text-[1.5rem] leading-[1.05] md:text-[2.1rem]">Public offices across {data ? `${data.points.length} Indore records` : "Indore"}.</h1>
       <div className={cn("mt-4 grid gap-1.5", statuses.length === 4 ? "grid-cols-4" : "grid-cols-3")}>
         {statuses.map((s) => (
           <div key={s} className="rounded-2xl bg-paper-2/80 px-2 py-2.5 text-center">

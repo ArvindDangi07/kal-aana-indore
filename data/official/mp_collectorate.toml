@@ -1,0 +1,40 @@
+# District Administration / Collectorate, Indore, Madhya Pradesh.
+# Directly verified from https://indore.nic.in/ on 2026-12-11.
+# Personal staff names are deliberately omitted to keep entries tied to offices/roles, not individuals.
+
+[meta]
+office_type = "collectorate"
+source_url = "https://indore.nic.in/en/contact-us/"
+source_name = "District Indore Administration (indore.nic.in)"
+fetched = 2026-12-11
+city = "Indore"
+
+[[office]]
+id = "col-indore"
+name = "Collector Office, Indore"
+kind = "Collectorate"
+group = "District Administration"
+address = "New Administrative Complex, First Floor, Room No. 101, Moti Tabela, Indore, Madhya Pradesh 452007"
+landlines = ["0731-2449111"]
+email = "dmindore@nic.in"
+source_url = "https://indore.nic.in/en/contact-us/"
+verification_status = "verified"
+lat = 22.7085084
+lng = 75.8548684
+coords_verified = false
+coords_source = "OpenStreetMap Nominatim (Collectorate Bus Stop, Moti Tabela Road, Indore)"
+published_errors = ["indore.nic.in/en/contact-us/ publishes PIN 452007, while indore.nic.in/en/collectorate/ publishes PIN 452010 for the same New Administrative Complex."]
+aliases = ["Collectorate Indore", "DM Office Indore", "District Magistrate Indore", "Moti Tabela", "Jansunwai", "Lok Seva Kendra Collectorate"]
+
+[[office]]
+id = "zp-indore"
+name = "Zila Panchayat Office, Indore"
+kind = "Zila Panchayat"
+group = "District Administration"
+address = "CEO Zila Panchayat, Indore, Madhya Pradesh"
+landlines = ["0731-2363115"]
+email = "ceozpind@mp.gov.in"
+source_url = "https://indore.nic.in/en/about-district/whos-who/"
+verification_status = "verified"
+note = "Verified from indore.nic.in Who's Who (page last updated 24.09.2024). Exact postal address and building coordinates await manual verification."
+aliases = ["Zila Panchayat", "CEO ZP Indore", "Jila Panchayat"]

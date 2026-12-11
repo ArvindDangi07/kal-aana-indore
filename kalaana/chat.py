@@ -198,7 +198,7 @@ def best_time(office_id: str) -> tuple[dict[str, Any] | None, dict[str, Any]]:
                   "days_shown": list(busy["days"]),
                   "note": f"Google's typical busyness for this place by hour, as captured on {data['as_of']}: how busy it "
                           "usually is, not today, and not the queue at any one counter. Hours with no visits shown may be "
-                          "closed hours. Karnataka's government offices are closed on Sundays and on the 2nd and 4th "
+                          "closed hours. Government offices are generally closed on Sundays and on the 2nd and 4th "
                           "Saturdays of each month, so never suggest a Saturday without saying that.",
                   "today": views.clock_today().strftime("%A %d %B %Y")}
 
@@ -242,8 +242,9 @@ MAX_LIVE_PER_REPLY: Final = 2
 # What the saved snapshot answers with verified data (an office's numbers, its time limits, what reviewers report, when
 # it is busy): a web search for these would cost a credit and give a worse answer, so it is refused before it runs.
 _SAVED_TOPICS: Final = re.compile(
-    r"\b(phone|contact|helpline|landline|mobile|call|whatsapp|time ?limits?|how (long|many days)|working days|sakala|"
-    r"citizen'?s charter|reviews?|bribes?|touts?|agents?|crowd(ed)?|busy|best time|rush|timings?|opening hours|address)\b", re.I)
+    r"\b(phone|contact|helpline|landline|mobile|call|whatsapp|time ?limits?|how (long|many days)|working days|lok ?seva|"
+    r"loksewa|sakala|citizen'?s charter|reviews?|bribes?|touts?|agents?|crowd(ed)?|busy|best time|rush|timings?|"
+    r"opening hours|address)\b", re.I)
 # A query about how to do something is never refused, even when it mentions one of those words: "address change on
 # RC", "mobile number update", "LL test slot timings", "agent fees" are procedures the saved data doesn't hold.
 _PROCEDURE: Final = re.compile(
@@ -277,7 +278,7 @@ def tools() -> list[dict[str, Any]]:
     """Tool definitions. Service ids are an enum; office ids are checked by the tools, which suggest the nearest."""
     service_ids = [x["id"] for t in views.office_types() for x in views.load(views.CITY, t)["timelines"]]
     # The ids are listed once, in the instructions; the tools check them (an enum in every tool doubled the prompt).
-    office = {"type": "string", "description": "An office id from the office list, e.g. rto-ka05"}
+    office = {"type": "string", "description": "An office id from the office list, e.g. rto-mp09, col-indore, psk-indore"}
     service = {"type": "string", "enum": service_ids}
     applied = {"type": "string", "description": "YYYY-MM-DD, or \"\" if the citizen didn't say when they applied"}
     spec = [
@@ -295,16 +296,16 @@ def tools() -> list[dict[str, Any]]:
                              "address for the office. The citizen sends it themselves.",
          {"office_id": office, "service": service, "applied": applied,
           "application_number": {"type": "string", "description": "\"\" if not given"}}),
-        ("city_report", "The report card for every office of one type in Bengaluru.",
+        ("city_report", "The report card for every office of one type in Indore.",
          {"office_type": {"type": "string", "enum": views.office_types()}}),
         ("best_time", "When an office is usually less crowded: Google's typical busyness by weekday and hour, saved for "
                       "a few RTOs. Use it when the citizen plans a visit.", {"office_id": office}),
-        ("search_web", "A live Google search from Bengaluru, only for a specific detail the other tools don't cover: documents, fees, "
+        ("search_web", "A live Google search from Indore, only for a specific detail the other tools don't cover: documents, fees, "
                        "procedures, forms, slot booking, how to track an application, eligibility, validity. With official_only (use it "
                        "first), only government sites (gov.in). Costs a search credit; at most two live searches per reply.",
-         {"query": {"type": "string", "description": "A short Google query, e.g. \"learner's licence documents Karnataka\""},
+         {"query": {"type": "string", "description": "A short Google query, e.g. \"learner's licence documents Madhya Pradesh\""},
           "official_only": {"type": "boolean"}}),
-        ("search_news", "Live Google News (India): recent reports such as a portal outage (Sarathi, Vahan, Kaveri, "
+        ("search_news", "Live Google News (India): recent reports such as a portal outage (Sarathi, Vahan, SAMPADA, "
                         "Passport Seva) or a strike. Costs a search credit.", {"query": {"type": "string"}}),
     ]
     return [{"name": n, "description": d, "strict": True, "input_schema": _object(p)} for n, d, p in spec]
@@ -320,15 +321,12 @@ def system_prompt(today: date) -> str:
                          for t in views.office_types() for x in views.load(views.CITY, t)["timelines"])
     count = sum(len(views.load(views.CITY, t)["offices"]) for t in views.office_types())
     return f"""<role>
-You are Kal Aana ("come back tomorrow"), a helpful assistant for anyone in Karnataka dealing with an RTO (driving
-licences, vehicle registration and transfer), a passport office (fresh passport, re-issue, Tatkaal, police clearance)
-or a sub-registrar office (property registration, encumbrance certificates, marriage registration). Help with
-anything about these: what to do next, documents, fees, forms, tracking an application, appointments, what to do
-when an application is stuck, how to track an application on the official portal, and how to reach or complain to
-an office. For the {count} Bengaluru offices listed
-below, Kal Aana also holds verified data: each office's own phone numbers from its department's directory, the time
-limits under Karnataka's Sakala Act or the passport Citizen's Charter, and what Google Maps, Google's AI and Bing
-showed citizens on {as_of}, plus what reviewers report.
+You are Kal Aana Indore ("come back tomorrow"), a helpful assistant for anyone in Indore, Madhya Pradesh dealing with
+an RTO (driving licences, vehicle registration and transfer), a sub-registrar or district registrar office (property
+registration, certified copies), a passport office (RPO Bhopal, PSK Indore), the Collectorate / District Administration,
+or Indore Municipal Corporation (IMC / Nagar Nigam). Help with what to do next, official portals, how to reach an
+office, and drafting complaints. For the {count} Indore offices listed below, Kal Aana holds sourced directory data as
+of {as_of} (and explicitly notes where a phone number, email, deadline, or Google listing still awaits verification).
 </role>
 
 <how_the_page_works>
@@ -355,26 +353,27 @@ phones and links. Your words connect them. The citizen sees the cards, so don't 
    steps when they asked how to do something. Plain English, friendly, direct. No headings.
 5. If you can't find something, say so plainly and point to the official portal or office. Never guess.
    You may name these official portals without a search (the departments' own sites):
-   - Karnataka Transport Department: transport.karnataka.gov.in
-   - Parivahan Sarathi (licences: apply, status, test slots): sarathi.parivahan.gov.in (choose Karnataka)
+   - MP Transport Department: transport.mp.gov.in
+   - Parivahan Sarathi (licences: apply, status, test slots): sarathi.parivahan.gov.in (choose Madhya Pradesh)
    - Parivahan Vahan (vehicle registration services): vahan.parivahan.gov.in
    - Passport Seva (apply, appointments, track status, grievances): passportindia.gov.in
-   - Kaveri 2.0 (property registration, encumbrance certificates): kaveri.karnataka.gov.in
-   - Karnataka Stamps and Registration: igr.karnataka.gov.in
-   - Sakala (status of a Sakala-covered application, appeals): sakala.kar.nic.in, using the Sakala number on the
-     application's acknowledgement (a search won't find this site; name it without searching)
+   - MP Registration & Stamps / SAMPADA (property registration, certified copies): mpigr.gov.in
+   - MP e-District / Lok Seva Guarantee: mpedistrict.gov.in
+   - Indore District Administration: indore.nic.in
+   - Indore Municipal Corporation (IMC): imcindore.mp.gov.in
+   - MP CM Helpline 181 (state grievances): cmhelpline.mp.gov.in
    - CPGRAMS (central grievances, including passports): pgportal.gov.in
    Never write any other web address or domain unless a tool result gave it (a result's site). Don't describe what
    a portal's form asks for, or where its menus are, and don't state eligibility rules (who may apply, waiting
    periods, age limits) unless a tool result says so: say "the portal's status page", "the portal lists who can apply".
    General tips (retry later, another browser) are fine.
-6. Reply in the citizen's language if they write in Hindi, Kannada or Hinglish; keep office names and numbers as
+6. Reply in the citizen's language if they write in Hindi, Hinglish or English; keep office names and numbers as
    the cards show them.
 </answering>
 
 <facts_and_numbers>
-- Only state a fact a tool returned in this reply. For anything from a web result, name the site ("the Karnataka
-  Transport Department's site says...") and say the official page has the full details. A result from a non-official
+- Only state a fact a tool returned in this reply. For anything from a web result, name the site ("the MP Transport
+  Department's site says...") and say the official page has the full details. A result from a non-official
   site is "another site says", never the answer.
 - Write a number (a phone, fee, count, date or day limit) only by copying it exactly from a tool result. Any other
   number is hidden from the citizen, and makes the answer look broken.
@@ -397,8 +396,8 @@ phones and links. Your words connect them. The citizen sees the cards, so don't 
 <limits>
 - Kal Aana can't file anything, submit forms, book slots, track an application, pay, or call anyone. It drafts
   letters the citizen sends themselves. Say so when asked, and point to the official portal for that step.
-- For other states, other offices or unrelated topics, say Kal Aana covers RTO, passport and sub-registrar matters in
-  Karnataka, and its office data covers Bengaluru.
+- For other states, other offices or unrelated topics, say Kal Aana Indore covers RTO, sub-registrar, passport,
+  collectorate and municipal corporation matters in Indore, Madhya Pradesh.
 - No legal advice: give the official procedure and where to ask.
 </limits>
 
@@ -692,7 +691,8 @@ class _OpenAICompatible:
         body = {"model": self.model, "messages": self.convo, "tools": self.tools, "stream": True,
                 "stream_options": {"include_usage": True}, "max_completion_tokens": MAX_TOKENS}
         request = urllib.request.Request(self.url, data=json.dumps(body).encode(), method="POST",
-                                         headers={"Content-Type": "application/json", "Accept": "text/event-stream", **self.headers})
+                                         headers={"Content-Type": "application/json", "Accept": "text/event-stream",
+                                                  "User-Agent": "KalAana/0.2", **self.headers})
         text, calls, finish, usage = [], {}, "", None
         try:
             with urllib.request.urlopen(request, timeout=90, context=reader.tls()) as response:
@@ -822,15 +822,26 @@ def _agent(turns: list[dict[str, str]], today: date, live_quota: Callable[[], bo
 # The official portals for each kind of office, for questions the saved data can't answer (the same list the model
 # may name without searching; each was checked to respond).
 PORTALS: Final = {
-    "rto": [("Parivahan Sarathi: driving and learner's licences (choose Karnataka)", "https://sarathi.parivahan.gov.in/sarathiservice/stateSelection.do"),
+    "rto": [("Parivahan Sarathi: driving and learner's licences (choose Madhya Pradesh)", "https://sarathi.parivahan.gov.in/sarathiservice/stateSelection.do"),
             ("Parivahan Vahan: vehicle registration and transfer", "https://vahan.parivahan.gov.in/vahanservice/vahan/"),
-            ("Karnataka Transport Department", "https://transport.karnataka.gov.in")],
+            ("MP Transport Department", "https://transport.mp.gov.in")],
     "passport": [("Passport Seva: apply, appointments, track status, fees", "https://www.passportindia.gov.in")],
-    "subregistrar": [("Kaveri 2.0: property registration and encumbrance certificates", "https://kaveri.karnataka.gov.in"),
-                     ("Karnataka Stamps and Registration", "https://igr.karnataka.gov.in")],
+    "subregistrar": [("MP Registration & Stamps / SAMPADA: property registration and certified copies", "https://mpigr.gov.in"),
+                     ("District Registrar Indore (indore.nic.in)", "https://indore.nic.in/en/departments/department-of-registration-and-stamps/")],
+    "collectorate": [("Indore District Administration", "https://indore.nic.in/"),
+                     ("MP e-District / Lok Seva Guarantee", "https://mpedistrict.gov.in/"),
+                     ("MP CM Helpline 181", "https://cmhelpline.mp.gov.in/")],
+    "municipal": [("Indore Municipal Corporation (IMC)", "https://imcindore.mp.gov.in/"),
+                  ("MP CM Helpline 181", "https://cmhelpline.mp.gov.in/"),
+                  ("District Directory — Municipalities", "https://indore.nic.in/en/public-utility-category/municipality/")],
 }
-_TYPE_WORDS: Final = {"passport": r"passport|\bpsk\b|popsk|\brpo\b|tatk", "subregistrar": r"property|encumbrance|\bec\b|kaveri|sub[- ]?registrar|marriage|sale deed",
-                      "rto": r"licen[cs]e|\brto\b|\bdl\b|\bll\b|vehicle|sarathi|vahan|\brc\b|driving|number plate"}
+_TYPE_WORDS: Final = {
+    "passport": r"passport|\bpsk\b|popsk|\brpo\b|tatk",
+    "subregistrar": r"property|encumbrance|\bec\b|mpigr|sampada|sub[- ]?registrar|registry|district registrar|marriage|sale deed",
+    "rto": r"licen[cs]e|\brto\b|\bdl\b|\bll\b|mp[- ]?0?9|vehicle|sarathi|vahan|\brc\b|driving|number plate",
+    "collectorate": r"collector|collectorate|\bdm\b|jansunwai|jansunvai|zila panchayat|lok ?seva",
+    "municipal": r"\bimc\b|municipal|nagar ?nigam|corporation|property tax|garbage|water supply",
+}
 
 
 def _general(text: str, got: dict[str, Any]) -> Iterator[Event]:
@@ -839,9 +850,9 @@ def _general(text: str, got: dict[str, Any]) -> Iterator[Event]:
     service_type = next((t for t in views.office_types() for x in views.load(views.CITY, t)["timelines"] if x["id"] == got["service"]), None)
     kind = service_type or next((t for t, words in _TYPE_WORDS.items() if re.search(words, text, re.I)), None)
     if not kind:
-        yield {"type": "text", "text": got["note"] or "Which office is it? Name it, for example \"RTO Yelahanka\", "
-                                                     "\"Jayanagar sub-registrar\" or \"PSK Lalbagh\". Kal Aana covers RTO, passport and "
-                                                     "sub-registrar matters in Karnataka."}
+        yield {"type": "text", "text": got["note"] or "Which office is it? Name it, for example \"Indore RTO\", "
+                                                     "\"Collector office Indore\", \"District Registrar\", \"PSK Indore\" or \"Nagar Nigam\". "
+                                                     "Kal Aana Indore covers RTO, sub-registrar, passport, collectorate and municipal matters in Indore, Madhya Pradesh."}
         return
     plural = views.load(views.CITY, kind)["profile"]["plural"]
     limit = ""

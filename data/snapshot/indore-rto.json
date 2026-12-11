@@ -1,0 +1,646 @@
+{
+ "city": "Indore",
+ "office_type": "rto",
+ "profile": {
+  "label": "Regional Transport Office",
+  "short": "RTO",
+  "plural": "RTOs",
+  "department": "Transport Department",
+  "officer": "Regional Transport Officer",
+  "review_queries": [
+   "phone",
+   "bribe",
+   "agent"
+  ],
+  "promise": "the law",
+  "promise_name": "Madhya Pradesh Lok Seva Guarantee Act, 2010",
+  "directory_url": "https://transport.mp.gov.in/"
+ },
+ "as_of": "2026-12-11",
+ "rules": {
+  "issue_window_days": 365,
+  "min_sample": 10,
+  "recent_days": 730,
+  "breach_margin_pct": 25
+ },
+ "headline": {
+  "offices": 1,
+  "official_phone": 0,
+  "official_landline": 0,
+  "listed": 1,
+  "not_found": [],
+  "listing_no_phone": 1,
+  "listing_official_phone": 0,
+  "listing_phone_shown": 0,
+  "listing_phone_not_in_directory": 0,
+  "shared_listing_numbers": [],
+  "listing_unclaimed": 0,
+  "ai_overviews": 1,
+  "ai_first_number_right": 0,
+  "ai_address_wrong": [],
+  "ai_first_number_from_listing": 0,
+  "bing_checked": 1,
+  "bing_found": 1,
+  "bing_no_phone": 1,
+  "bing_official_phone": 0,
+  "ai_mode_answers": 1,
+  "ai_mode_first_number_right": 0,
+  "ai_mode_address_wrong": [],
+  "citizen_checked": 1,
+  "sampled": 1,
+  "recent_breaches": 0,
+  "enough_evidence": 0
+ },
+ "offices": [
+  {
+   "id": "rto-mp09",
+   "code": "MP-09",
+   "name": "Regional Transport Office, Indore (MP-09)",
+   "display_name": "Regional Transport Office, Indore (MP-09)",
+   "office_type": "rto",
+   "aliases": [
+    "Indore RTO",
+    "MP09",
+    "MP 09",
+    "MP-09",
+    "Nayta Mundla",
+    "Palda"
+   ],
+   "kind": "RTO",
+   "address": "Nayta Mundla, Palda Main Road, Indore, Madhya Pradesh 452020",
+   "pincode": "452020",
+   "email": "",
+   "source_url": "https://transport.mp.gov.in/",
+   "notes": [
+    "Awaiting direct verification of official landline, mobile, email, and exact building coordinates because transport.mp.gov.in returned HTTP 403 to automated access on 2026-12-11. Coordinates mark Nayta Mundla locality, not the exact RTO gate."
+   ],
+   "official_phones": [],
+   "listing": {
+    "data_id": "0x3962e3487e7f6557:0x887a70213c8f717",
+    "place_id": "ChIJV2V_fkjjYjkRF_fIEwKnhwg",
+    "title": "RTO Office Indore",
+    "address": "Palda Main Rd, Nayta Mundla, Indore, Madhya Pradesh 452001",
+    "website": "http://www.mptransport.org/",
+    "rating": 3.6,
+    "reviews": 2085,
+    "category": "Department of motor vehicles",
+    "has_hours": true,
+    "unclaimed": false,
+    "lat": 22.6754619,
+    "lng": 75.9095019,
+    "found_by": "Regional Transport Office",
+    "search_id": "6b1bb73ca29fedbc7f5ca810",
+    "match": {
+     "office_id": "rto-mp09",
+     "evidence": [
+      "place"
+     ],
+     "reasons": [
+      "mentions Nayta Mundla"
+     ],
+     "role": "office"
+    },
+    "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJV2V_fkjjYjkRF_fIEwKnhwg"
+   },
+   "other_listings": [
+    {
+     "title": "Regional Transport Authority",
+     "role": "office",
+     "reviews": 10,
+     "unclaimed": true,
+     "phone_display": "0731 246 6498",
+     "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJEZRiXG39YjkRp5l0jZcWs5M",
+     "reasons": [
+      "title mentions Transport"
+     ]
+    },
+    {
+     "title": "Madhya Pradesh Regional Transport Office/Depot",
+     "role": "office",
+     "reviews": 3,
+     "unclaimed": true,
+     "phone_display": "",
+     "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJmZqG1HL9YjkRMbShz5EMjwg",
+     "reasons": [
+      "title mentions Transport"
+     ]
+    },
+    {
+     "title": "Regional Transport Dept",
+     "role": "office",
+     "reviews": 0,
+     "unclaimed": true,
+     "phone_display": "0734 251 7593",
+     "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJ3f5590F0YzkRdN8_hI9UE6s",
+     "reasons": [
+      "title mentions Transport"
+     ]
+    }
+   ],
+   "reach": {
+    "score": 56,
+    "basis": "5 of 6 checks",
+    "checks": [
+     {
+      "id": "phone",
+      "label": "Google Maps shows a phone number",
+      "max_points": 25,
+      "passed": false,
+      "detail": "No phone on the listing citizens find first.",
+      "points": 0
+     },
+     {
+      "id": "own_number",
+      "label": "The number shown is the office's own",
+      "max_points": 20,
+      "passed": null,
+      "detail": "No number shown to check.",
+      "points": 0
+     },
+     {
+      "id": "website",
+      "label": "Links to a government website",
+      "max_points": 10,
+      "passed": false,
+      "detail": "http://www.mptransport.org/",
+      "points": 0
+     },
+     {
+      "id": "hours",
+      "label": "Shows opening hours",
+      "max_points": 10,
+      "passed": true,
+      "detail": "Hours listed.",
+      "points": 10
+     },
+     {
+      "id": "claimed",
+      "label": "Managed by its owner on Google",
+      "max_points": 10,
+      "passed": true,
+      "detail": "Not marked unclaimed.",
+      "points": 10
+     },
+     {
+      "id": "gets_through",
+      "label": "No review in the last 2 years reports failing to get through by phone",
+      "max_points": 25,
+      "passed": true,
+      "detail": "None of 3 reviews mentioning phones or calls do.",
+      "points": 25
+     }
+    ]
+   },
+   "sample_size": 30,
+   "window_reviews": 3,
+   "span": [
+    "2026-11-06",
+    "2026-12-11"
+   ],
+   "enough_evidence": false,
+   "problem_reviews": 0,
+   "positive_reviews": 2,
+   "sampled": true,
+   "searched_individually": true,
+   "citizen_checked": true,
+   "issues": [
+    {
+     "category": "unreachable",
+     "label": "Can't reach them by phone",
+     "polarity": "problem",
+     "count": 0,
+     "of": 3,
+     "quotes": [
+      {
+       "review_id": "ChdDSUhNMG9nS0VJQ0FnSUNvMjV2ZjZ3RRAB",
+       "text": "There is unlimited fraud in Indore RTO, no one is spared, all the work is done by making people angry, an agent ate Rs 3000 from me, it has been 2 years and I have not got the license, now he does not even pick up the phone.",
+       "evidence": "does not even pick up the phone",
+       "date": "2019-03-02",
+       "rating": 1.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJQ0FnSUNvMjV2ZjZ3RRAB!2m1!1s0x0:0x887a70213c8f717!3m1!1s2@1:CIHM0ogKEICAgICo25vf6wE%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:phone"
+      }
+     ]
+    },
+    {
+     "category": "bribe",
+     "label": "Bribe demanded or paid",
+     "polarity": "problem",
+     "count": 0,
+     "of": 3,
+     "quotes": [
+      {
+       "review_id": "ChZDSUhNMG9nS0VJQ0FnSUMybjR1RFl3EAE",
+       "text": "Total corruption from police to rto driving licence test officer to agent . You have to give money either one of those , having / carrying your own documents from online . Government of INDIA fired all three driving instructor with named surname gupta and mishra , these two are illmannerd don't know how to even talk to any one and ask for bribe while driving track area . There are too many agent who are charging thousand bunks to make licence even giving test.\n\nIndore RTO == Total Corruption",
+       "evidence": "corruption",
+       "date": "2022-05-02",
+       "rating": 1.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSUMybjR1RFl3EAE!2m1!1s0x0:0x887a70213c8f717!3m1!1s2@1:CIHM0ogKEICAgIC2n4uDYw%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:bribe"
+      },
+      {
+       "review_id": "ChdDSUhNMG9nS0VJQ0FnSUNDeTlEV19RRRAB",
+       "text": "Full of Corruption and Scam. Their system made in such a way, that you have to depend on Agents/middle-men even for small work.\nIf you try to meet RTO OFFICER his peon/clerk will stop you at the Gate and repeat the script that he is very busy in some sort of meetings, come another day.\n{1st day is wasted }\nAnd next day when you dare to meet him again, to your surprise his peon will now give you shocking reply that Sahab is on LEAVE!\n{2nd day also wasted, no guarantee for further}\n\nAlternative- give heavy Ransome to these RTO Agents your work will be get done in single day.\n{Your precious time is now saved because your Agents paid bribe to these RTO officials on behalf of you}",
+       "evidence": "Corruption",
+       "date": "2020-09-03",
+       "rating": 1.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJQ0FnSUNDeTlEV19RRRAB!2m1!1s0x0:0x887a70213c8f717!3m1!1s2@1:CIHM0ogKEICAgICCy9DW_QE%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:bribe"
+      }
+     ]
+    },
+    {
+     "category": "tout",
+     "label": "Agents or brokers involved",
+     "polarity": "problem",
+     "count": 0,
+     "of": 3,
+     "quotes": [
+      {
+       "review_id": "ChZDSUhNMG9nS0VJQ0FnSUQyNV8zYU1REAE",
+       "text": "Not a good experience. My RC card was not delivered to my address. Went to RTO and they said it has not returned from Post office and post office did not have tracking of the RC either. Had to apply for a duplicate RC card. Also, if you directly apply for any documentation here, you will not be able to get it done. Prefer agent for any RTO related work.",
+       "evidence": "agent",
+       "date": "2022-05-27",
+       "rating": 3.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSUQyNV8zYU1REAE!2m1!1s0x0:0x887a70213c8f717!3m1!1s2@1:CIHM0ogKEICAgID25_3aMQ%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:agent"
+      },
+      {
+       "review_id": "ChZDSUhNMG9nS0VJQ0FnSUMybjR1RFl3EAE",
+       "text": "Total corruption from police to rto driving licence test officer to agent . You have to give money either one of those , having / carrying your own documents from online . Government of INDIA fired all three driving instructor with named surname gupta and mishra , these two are illmannerd don't know how to even talk to any one and ask for bribe while driving track area . There are too many agent who are charging thousand bunks to make licence even giving test.\n\nIndore RTO == Total Corruption",
+       "evidence": "agent",
+       "date": "2022-05-02",
+       "rating": 1.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSUMybjR1RFl3EAE!2m1!1s0x0:0x887a70213c8f717!3m1!1s2@1:CIHM0ogKEICAgIC2n4uDYw%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:bribe"
+      },
+      {
+       "review_id": "ChZDSUhNMG9nS0VJQ0FnSUQ2OHBLWVhnEAE",
+       "text": "Indore RTO office is located near village Nayta Mundla Indore Bypass AB road. All the transport department related works are done here like applying for Driving license, Test for driving licence, DL renewal, Vehicle ownership transfer, renewal of vehicle registration, road tax for commercial vehicles etc. You can directly apply online or take the help from your RTO agent. Office timing is 10:00AM to 6:00PM Monday to Saturday (Sunday & govt. Holiday closed). Commercial vehicle fitness test is not done here fitness test is done at dewas naka new Loha Mandi service road. Here in RTO office the only problem is that it is located out of the city and the connecting road from the city Teen Imli square to RTO office have traffic Jam most of the time so it is good to go RTO office from the Indore Bypass side.",
+       "evidence": "agent",
+       "date": "2021-09-25",
+       "rating": 4.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSUQ2OHBLWVhnEAE!2m1!1s0x0:0x887a70213c8f717!3m1!1s2@1:CIHM0ogKEICAgID68pKYXg%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:agent"
+      }
+     ]
+    },
+    {
+     "category": "delay",
+     "label": "Waits beyond the promised time",
+     "polarity": "problem",
+     "count": 0,
+     "of": 3,
+     "quotes": [
+      {
+       "review_id": "ChdDSUhNMG9nS0VJQ0FnSUNvMjV2ZjZ3RRAB",
+       "text": "There is unlimited fraud in Indore RTO, no one is spared, all the work is done by making people angry, an agent ate Rs 3000 from me, it has been 2 years and I have not got the license, now he does not even pick up the phone.",
+       "evidence": "it has been 2 years",
+       "date": "2019-03-02",
+       "rating": 1.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJQ0FnSUNvMjV2ZjZ3RRAB!2m1!1s0x0:0x887a70213c8f717!3m1!1s2@1:CIHM0ogKEICAgICo25vf6wE%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:phone"
+      }
+     ]
+    },
+    {
+     "category": "staff",
+     "label": "Staff absent, rude or unhelpful",
+     "polarity": "problem",
+     "count": 0,
+     "of": 3,
+     "quotes": []
+    },
+    {
+     "category": "portal",
+     "label": "Portal, server or website failures",
+     "polarity": "problem",
+     "count": 0,
+     "of": 3,
+     "quotes": []
+    },
+    {
+     "category": "closed",
+     "label": "Closed or not keeping its hours",
+     "polarity": "problem",
+     "count": 0,
+     "of": 3,
+     "quotes": []
+    },
+    {
+     "category": "queue",
+     "label": "Long queues and waiting",
+     "polarity": "problem",
+     "count": 0,
+     "of": 3,
+     "quotes": []
+    },
+    {
+     "category": "helpful",
+     "label": "Helpful, quick service",
+     "polarity": "positive",
+     "count": 2,
+     "of": 3,
+     "quotes": [
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2tob01ISTBjREJzT1dVMlJXOXZkazVHVEZkcVNGRRAB",
+       "text": "Fast work. I visited for Driving Licence very quickly received it",
+       "evidence": "Fast work",
+       "date": "2026-11-21",
+       "rating": 5.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tob01ISTBjREJzT1dVMlJXOXZkazVHVEZkcVNGRRAB!2m1!1s0x0:0x887a70213c8f717!3m1!1s2@1:CAIQACodChtycF9oOkhoMHI0cDBsOWU2RW9vdk5GTFdqSFE%7C%7C?hl=en-US",
+       "language": "en",
+       "sample": "newest"
+      },
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2tsS1RrNXNURjlVWVUwMmNuSjNWelYyY2tWdFQzYxAB",
+       "text": "Helpful",
+       "evidence": "Helpful",
+       "date": "2026-11-10",
+       "rating": 4.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tsS1RrNXNURjlVWVUwMmNuSjNWelYyY2tWdFQzYxAB!2m1!1s0x0:0x887a70213c8f717!3m1!1s2@1:CAIQACodChtycF9oOklKTk5sTF9UYU02cnJ3VzV2ckVtT3c%7C%7C?hl=en-US",
+       "language": "en",
+       "sample": "newest"
+      },
+      {
+       "review_id": "ChdDSUhNMG9nS0VJQ0FnSURncjY3dHR3RRAB",
+       "text": "Staff is really cooperative. You can get the job done on your own. No need to visit any agent at all. Just ask a form/file seller outside RTO office, he will get your documentation (forms, xerox, file) done with very nominal charges and will guide you what to do next. Rest is nothing, you just have to carry that file to the appropriate window with the guidance from helpdesk located at ground floor. People need to change their perception.",
+       "evidence": "really cooperative",
+       "date": "2018-06-21",
+       "rating": 5.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJQ0FnSURncjY3dHR3RRAB!2m1!1s0x0:0x887a70213c8f717!3m1!1s2@1:CIHM0ogKEICAgIDgr67ttwE%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:agent"
+      }
+     ]
+    }
+   ],
+   "breaches": [],
+   "agent_waits": [],
+   "older_breaches": 0,
+   "ai_overview": {
+    "text": "The primary phone numbers for the RTO Office Indore (MP-09) are [Highlight start] 0731-2363151 and 0731-2287256 [Highlight end] .\nAdditional Contact & Office Details\nMobile / Officer Contact: 95••• •••78\nEmail: rto.ind@mp.gov.in\nAddress: Palda Main Road, Nayta Mundla, Indore, Madhya Pradesh 452001 / 452020\nTypical Hours: Monday–Friday, 10:00 AM – 5:00 PM (or up to 6:00/6:30 PM on select days, with a lunch break around 1:30 PM – 2:00 PM)\nOnline Services: You can check more details on Indore RTO Vehicle Details via Policybazaar _TLcba4_SDfSh5NoP6Nmw8QE_31 or use the MP Transport / Parivahan portals for applications and appointments.\nWhat do you need help with at the Indore RTO (such as a driving licence , RC transfer, or vehicle registration) so I can share the right forms, fees, or steps?",
+    "first_number": {
+     "phone": "",
+     "display": "0731 236 3151",
+     "kind": "landline",
+     "surface": "ai_overview",
+     "source": "AI Overview",
+     "verdict": "not in the directory",
+     "detail": "not in the official directory"
+    },
+    "searched_on": "2026-12-11",
+    "numbers": [
+     {
+      "phone": "",
+      "display": "0731 236 3151",
+      "kind": "landline",
+      "surface": "ai_overview",
+      "source": "AI Overview",
+      "verdict": "not in the directory",
+      "detail": "not in the official directory"
+     },
+     {
+      "phone": "",
+      "display": "0731 228 7256",
+      "kind": "landline",
+      "surface": "ai_overview",
+      "source": "AI Overview",
+      "verdict": "not in the directory",
+      "detail": "not in the official directory"
+     },
+     {
+      "phone": "",
+      "display": "95••• •••78",
+      "kind": "mobile",
+      "surface": "ai_overview",
+      "source": "AI Overview",
+      "verdict": "not in the directory",
+      "detail": "not in the official directory"
+     }
+    ],
+    "pincodes": [],
+    "address_matches": null,
+    "references": [
+     [
+      "Indore RTO Vehicle Details - MP09 RTO Codes & Contact Details",
+      "https://www.policybazaar.com/rto/madhya-pradesh/indore/"
+     ],
+     [
+      "RTO Indore, Madhya Pradesh – Vehicle Registration, RC Details",
+      "https://www.rtoofficedetails.app/madhya-pradesh/indore"
+     ],
+     [
+      "RTO Office Indore",
+      "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWYwMjE5NWY4GAo"
+     ],
+     [
+      "RTO Indore: Licence, Fees & Contact Details - IndusInd General Insurance",
+      "https://www.indusindinsurance.com/rto/rto-office-indore"
+     ],
+     [
+      "Madhya Pradesh Transport Department Contact No.",
+      "https://m.indiacustomercare.com/madhya-pradesh-state-road-transport-mprstc-customer-care-numbers"
+     ],
+     [
+      "RTO Office Indore (MP",
+      "https://www.rtooffices.com/rto-office-indore/"
+     ],
+     [
+      "List of RTO Offices in Mg Road Indore - Justdial",
+      "https://www.justdial.com/Indore/RTO-Office-in-Mg-Road-Indore/nct-10414899"
+     ]
+    ],
+    "search_id": "6b1bb746758ad4d85c1fc913",
+    "query": "Regional Transport Office, Indore phone number",
+    "repeats_listing_number": false
+   },
+   "ai_mode": {
+    "text": "The phone number for the Regional Transport Office (RTO) Indore (code MP-09) is [Highlight start] 0731-2363151 [Highlight end] .\nOffice Details:\nAddress: Palda Main Road, Nayta Mundla, Indore, Madhya Pradesh – 452001\nEmail: rto.ind@mp.gov.in\nHours: Monday 10:00 AM – 6:30 PM; Tuesday–Friday 10:00 AM – 6:00 PM (Lunch break: 1:30 PM – 2:00 PM)\nFor applications, slot bookings, and fee payments, you can also use the online portals or check the Madhya Pradesh Transport Department website.\nAre you trying to reach them about a specific service (like a driving licence test, RC transfer, or vehicle registration) so I can share the required documents or online steps?",
+    "first_number": {
+     "phone": "",
+     "display": "0731 236 3151",
+     "kind": "landline",
+     "surface": "ai_mode",
+     "source": "AI Mode",
+     "verdict": "not in the directory",
+     "detail": "not in the official directory"
+    },
+    "searched_on": "2026-12-11",
+    "numbers": [
+     {
+      "phone": "",
+      "display": "0731 236 3151",
+      "kind": "landline",
+      "surface": "ai_mode",
+      "source": "AI Mode",
+      "verdict": "not in the directory",
+      "detail": "not in the official directory"
+     }
+    ],
+    "pincodes": [],
+    "address_matches": null,
+    "references": [
+     [
+      "RTO Indore: Licence, Fees & Contact Details",
+      "https://www.indusindinsurance.com/rto/rto-office-indore"
+     ],
+     [
+      "RTO Office Indore",
+      "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWYwMjE5NWY4GAo"
+     ]
+    ],
+    "search_id": "6b1bb74ebccefc3d01266de0"
+   },
+   "citizen_search": {
+    "query": "Regional Transport Office, Indore phone number",
+    "search_id": "6b1bb746758ad4d85c1fc913",
+    "numbers": [
+     {
+      "phone": "",
+      "display": "0731 246 6498",
+      "kind": "landline",
+      "surface": "local_pack",
+      "source": "Regional Transport Authority",
+      "verdict": "not in the directory",
+      "detail": "not in the official directory"
+     },
+     {
+      "phone": "",
+      "display": "73••• •••81",
+      "kind": "mobile",
+      "surface": "snippet",
+      "source": "facebook.com",
+      "verdict": "not in the directory",
+      "detail": "not in the official directory"
+     },
+     {
+      "phone": "",
+      "display": "98••• •••11",
+      "kind": "mobile",
+      "surface": "snippet",
+      "source": "facebook.com",
+      "verdict": "not in the directory",
+      "detail": "not in the official directory"
+     },
+     {
+      "phone": "",
+      "display": "98••• •••89",
+      "kind": "mobile",
+      "surface": "snippet",
+      "source": "facebook.com",
+      "verdict": "not in the directory",
+      "detail": "not in the official directory"
+     }
+    ]
+   },
+   "bing": {
+    "found": true,
+    "title": "RTO Office Indore",
+    "how": "2 m from its Google Maps listing",
+    "search_id": "6b1bb7541f3d9add3aecf928",
+    "query": "Regional Transport Office, Indore",
+    "phone_display": "",
+    "phone_verdict": null
+   },
+   "trail": [
+    {
+     "engine": "google_maps",
+     "purpose": "Maps search for this office: \"Regional Transport Office, Indore (MP-09), Indore\"",
+     "search_id": "6b1bb73df61b7d6d3d523b86",
+     "searched_at": "2026-12-11 08:41 UTC"
+    },
+    {
+     "engine": "google_maps_reviews",
+     "purpose": "Newest reviews of its listing",
+     "search_id": "6b1bb73e65b949921875348b",
+     "searched_at": "2026-12-11 08:41 UTC"
+    },
+    {
+     "engine": "google_maps_reviews",
+     "purpose": "Newest reviews of its listing, next page",
+     "search_id": "6b1bb74169ae7a5771401168",
+     "searched_at": "2026-12-11 08:41 UTC"
+    },
+    {
+     "engine": "google_maps_reviews",
+     "purpose": "Reviews of its listing mentioning \"phone\"",
+     "search_id": "6b1bb7424b95968a4e572274",
+     "searched_at": "2026-12-11 08:41 UTC"
+    },
+    {
+     "engine": "google_maps_reviews",
+     "purpose": "Reviews of its listing mentioning \"bribe\"",
+     "search_id": "6b1bb742ba7b0576bfe5d8bb",
+     "searched_at": "2026-12-11 08:41 UTC"
+    },
+    {
+     "engine": "google_maps_reviews",
+     "purpose": "Reviews of its listing mentioning \"agent\"",
+     "search_id": "6b1bb74339553944615b8bd0",
+     "searched_at": "2026-12-11 08:41 UTC"
+    },
+    {
+     "engine": "google",
+     "purpose": "Google Search, as a citizen: \"Regional Transport Office, Indore phone number\"",
+     "search_id": "6b1bb746758ad4d85c1fc913",
+     "searched_at": "2026-12-11 08:41 UTC"
+    },
+    {
+     "engine": "google_ai_overview",
+     "purpose": "Google's AI Overview for that search",
+     "search_id": "6b1bb7484674de89ea353468",
+     "searched_at": "2026-12-11 08:41 UTC"
+    },
+    {
+     "engine": "google_ai_mode",
+     "purpose": "The same question in Google's AI Mode",
+     "search_id": "6b1bb74ebccefc3d01266de0",
+     "searched_at": "2026-12-11 08:41 UTC"
+    },
+    {
+     "engine": "bing_maps",
+     "purpose": "Bing Maps, the same office: \"Regional Transport Office, Indore\"",
+     "search_id": "6b1bb7541f3d9add3aecf928",
+     "searched_at": "2026-12-11 08:41 UTC"
+    }
+   ],
+   "busy": null
+  }
+ ],
+ "timelines": [],
+ "appeals": null,
+ "helpline": "",
+ "grievance": null,
+ "unmatched": [
+  {
+   "title": "Indore Address",
+   "why": "Google lists it as 'Apartment building'"
+  }
+ ],
+ "lookalikes": [],
+ "sweep": [
+  {
+   "engine": "google_maps",
+   "purpose": "Maps sweep: \"Regional Transport Office\"",
+   "search_id": "6b1bb73ca29fedbc7f5ca810",
+   "searched_at": "2026-12-11 08:41 UTC"
+  }
+ ],
+ "searches_by_engine": {
+  "google_maps": 2,
+  "google_maps_reviews": 5,
+  "google": 1,
+  "google_ai_overview": 1,
+  "google_ai_mode": 1,
+  "bing_maps": 1
+ },
+ "searches": 11
+}

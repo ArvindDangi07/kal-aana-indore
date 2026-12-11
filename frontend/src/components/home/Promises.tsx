@@ -73,14 +73,14 @@ export function Promises({ office }: { office: OfficeSummary | null }) {
     <section className="mx-auto max-w-[1280px] px-5 pb-24 pt-4 sm:px-8 sm:pb-32" aria-label="What Kal Aana promises">
       <div className="grid gap-12 md:grid-cols-3 md:gap-8">
         <Card delay={0} visual={<Receipt office={office} />} title="Every number has a receipt.">
-          Phones come from the departments' own directories, deadlines from the Sakala Act or the Passport Seva Citizen's Charter.
+          Phones and addresses come from verified government directories (indore.nic.in, mpigr.gov.in, Passport Seva). Unverified MP deadlines and numbers are marked explicitly, never guessed.
           Everything Google showed keeps the SerpApi search ID that fetched it.
         </Card>
         <Card delay={0.1} visual={<Tab />} title="Your conversation stays in your tab.">
           Kal Aana keeps no record of it. Your messages go to the model that writes the answer (here, Claude); a live search sends a short query to SerpApi.
         </Card>
         <Card delay={0.2} visual={<Tools />} title="Ask from your AI assistant too.">
-          The same tools run as a hosted MCP server: add kalaana-mcp.gradestone.in/mcp to Claude or any assistant. Ten of the twelve answer from the saved data.
+          The same 12 tools run as a local or hosted MCP server (`kalaana-mcp`) for Claude or any MCP assistant. Ten of the twelve answer offline from the saved Indore snapshots.
         </Card>
       </div>
     </section>

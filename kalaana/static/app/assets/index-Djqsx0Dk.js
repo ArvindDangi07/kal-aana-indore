@@ -1,4 +1,4 @@
-import{c as N}from"./expression-Bl_GL2tO.js";import{g as f,c as v,r as m,f as k,A as M,d as V,e as L,b as S,G as z,h as y,i as R,C as $,j as _}from"./MapPage-BEeEEyjC.js";import{k as me}from"./MapPage-BEeEEyjC.js";import"./react-DI_DoK0i.js";import"./motion--R3qeNyJ.js";import"./router-BQTWBCEV.js";import"./index-CDCXvc8e.js";const B=`fn arithmetic_add(x: {TYPE}, y: {TYPE}) -> {TYPE} {
+import{c as N}from"./expression-Bl_GL2tO.js";import{g as f,c as v,r as m,f as k,A as M,d as V,e as L,b as S,G as z,h as y,i as R,C as $,j as _}from"./MapPage-BLaF-tjl.js";import{k as me}from"./MapPage-BLaF-tjl.js";import"./react-DI_DoK0i.js";import"./motion--R3qeNyJ.js";import"./router-BQTWBCEV.js";import"./index-Ddy__VZC.js";const B=`fn arithmetic_add(x: {TYPE}, y: {TYPE}) -> {TYPE} {
   return x + y;
 }
 

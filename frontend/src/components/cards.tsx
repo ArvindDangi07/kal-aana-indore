@@ -259,7 +259,7 @@ function Search({ card }: { card: Extract<ChatCard, { kind: "search" }> }) {
                 </li>
               ))}
             </ol>}
-        <LiveFooter engine="google" id={card.search_id}>Google results from Bengaluru through SerpApi, searched {when(card)}. Snippets are partial: open the page for the details.</LiveFooter>
+        <LiveFooter engine="google" id={card.search_id}>Google results from Indore through SerpApi, searched {when(card)}. Snippets are partial: open the page for the details.</LiveFooter>
       </div>
     </Frame>
   );

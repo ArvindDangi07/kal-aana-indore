@@ -1,0 +1,21 @@
+# Indore Municipal Corporation (IMC / Nagar Nigam Indore), Madhya Pradesh.
+# Directly verified from https://indore.nic.in/en/public-utility-category/municipality/ (last updated 27.11.2026).
+
+[meta]
+office_type = "municipal"
+source_url = "https://indore.nic.in/en/public-utility-category/municipality/"
+source_name = "District Indore Administration (indore.nic.in) — Municipalities"
+fetched = 2026-12-11
+city = "Indore"
+
+[[office]]
+id = "imc-indore"
+name = "Indore Municipal Corporation (Nagar Nigam)"
+kind = "Municipal Corporation"
+group = "Urban Local Body"
+address = "Jail Road, Nagar Nigam, Netaji Subash Marg, Nagar Nigam, Indore, Madhya Pradesh 452007"
+email = "nn.indore@mpurban.gov.in"
+source_url = "https://indore.nic.in/en/public-utility-category/municipality/"
+verification_status = "verified"
+note = "Verified from indore.nic.in (last updated 27.11.2026). Direct headquarters landline and exact building coordinates await manual verification via imcindore.mp.gov.in."
+aliases = ["IMC Indore", "Nagar Nigam Indore", "Municipal Corporation Indore", "Jail Road", "Netaji Subash Marg", "Shivaji Market"]

@@ -1,0 +1,130 @@
+{
+  "city": "Indore",
+  "office_type": "municipal",
+  "profile": {
+    "label": "Municipal Corporation",
+    "short": "municipal office",
+    "plural": "municipal offices",
+    "nav": "Municipal",
+    "department": "Indore Municipal Corporation",
+    "officer": "Municipal Commissioner",
+    "review_queries": [
+      "phone",
+      "bribe",
+      "agent"
+    ],
+    "directory_url": "https://indore.nic.in/en/public-utility-category/municipality/",
+    "promise": "the law",
+    "promise_name": "Madhya Pradesh Lok Seva Guarantee Act, 2010"
+  },
+  "as_of": "2026-12-11",
+  "rules": {
+    "issue_window_days": 365,
+    "min_sample": 10,
+    "recent_days": 730,
+    "breach_margin_pct": 25
+  },
+  "headline": {
+    "offices": 1,
+    "official_phone": 0,
+    "official_landline": 0,
+    "listed": 0,
+    "not_found": [],
+    "listing_no_phone": 0,
+    "listing_official_phone": 0,
+    "listing_phone_shown": 0,
+    "listing_phone_not_in_directory": 0,
+    "shared_listing_numbers": [],
+    "listing_unclaimed": 0,
+    "ai_overviews": 0,
+    "ai_first_number_right": 0,
+    "ai_address_wrong": [],
+    "ai_first_number_from_listing": 0,
+    "bing_checked": 0,
+    "bing_found": 0,
+    "bing_no_phone": 0,
+    "bing_official_phone": 0,
+    "ai_mode_answers": 0,
+    "ai_mode_first_number_right": 0,
+    "ai_mode_address_wrong": [],
+    "citizen_checked": 0,
+    "sampled": 0,
+    "recent_breaches": 0,
+    "enough_evidence": 0
+  },
+  "offices": [
+    {
+      "id": "imc-indore",
+      "code": "",
+      "name": "Indore Municipal Corporation (Nagar Nigam)",
+      "display_name": "Indore Municipal Corporation (Nagar Nigam)",
+      "office_type": "municipal",
+      "aliases": [
+        "IMC Indore",
+        "Nagar Nigam Indore",
+        "Municipal Corporation Indore",
+        "Jail Road",
+        "Netaji Subash Marg",
+        "Shivaji Market"
+      ],
+      "kind": "Municipal Corporation",
+      "address": "Jail Road, Nagar Nigam, Netaji Subash Marg, Nagar Nigam, Indore, Madhya Pradesh 452007",
+      "pincode": "452007",
+      "email": "nn.indore@mpurban.gov.in",
+      "source_url": "https://indore.nic.in/en/public-utility-category/municipality/",
+      "notes": [
+        "Verified from indore.nic.in (last updated 27.11.2026). Direct headquarters landline and exact building coordinates await manual verification via imcindore.mp.gov.in."
+      ],
+      "official_phones": [],
+      "lat": null,
+      "lng": null,
+      "coords_verified": false,
+      "coords_source": "",
+      "verification_status": "verified",
+      "listing": null,
+      "other_listings": [],
+      "reach": {
+        "score": null,
+        "basis": "not checked",
+        "checks": [
+          {
+            "id": "listed",
+            "label": "Listed on Google Maps",
+            "max_points": 100,
+            "passed": null,
+            "detail": "Google Maps sweep has not been run for Indore yet (requires SERPAPI_API_KEY).",
+            "points": 0
+          }
+        ]
+      },
+      "sample_size": 0,
+      "window_reviews": 0,
+      "span": null,
+      "enough_evidence": false,
+      "problem_reviews": 0,
+      "positive_reviews": 0,
+      "sampled": false,
+      "searched_individually": false,
+      "citizen_checked": false,
+      "issues": [],
+      "breaches": [],
+      "agent_waits": [],
+      "older_breaches": 0,
+      "ai_overview": null,
+      "ai_mode": null,
+      "bing": null,
+      "citizen_search": null,
+      "trail": [],
+      "busy": null
+    }
+  ],
+  "timelines": [],
+  "appeals": null,
+  "helpline": "",
+  "grievance": null,
+  "lookalikes": [],
+  "unmatched": [],
+  "sweep": [],
+  "searches_by_engine": {},
+  "searches": 0
+}

@@ -102,7 +102,7 @@ export function SearchReplay({ card, active }: { card: StoryCard; active: boolea
                 </motion.ul>
                 {card.mode && <ModeCompare card={card} />}
                 <Provenance>
-                  <span>Captured {card.ai.searched_on} from Bengaluru, redrawn in our own style; unverified mobile numbers masked</span>
+                  <span>Captured {card.ai.searched_on} from Indore, redrawn in our own style; unverified mobile numbers masked</span>
                 </Provenance>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <SearchId engine="google" id={card.ai.search_id} />
@@ -202,7 +202,7 @@ export function MapsCard({ card }: { card: StoryCard }) {
         </div>
       </div>
       <Provenance>
-        <span>Captured through SerpApi from Bengaluru</span>
+        <span>Captured through SerpApi from Indore</span>
         {safeUrl(m.url) && <a href={safeUrl(m.url)}>Open the live listing</a>}
       </Provenance>
       {m.search_id && <SearchId className="mt-2" engine="google_maps" id={m.search_id} />}
@@ -405,7 +405,7 @@ function ReviewClock({ card, active, compact }: { card: StoryCard; active: boole
       {reported > 0 && k.quote && (
         <PullQuote className="mt-7 border-t border-rule/70 pt-6" tone="broken" text={k.quote} evidence={k.evidence} highlight={k.said ?? ""} limit={260}
           caption={<>{k.rating ? `Rated ${k.rating}★ by the reviewer. ` : ""}Google review, {k.date}. One person's account, not a rate.</>}
-          links={<>{safeUrl(k.link) && <a href={safeUrl(k.link)}>Read it</a>}<a href={safeUrl(k.citation)}>{card.promise.kind === "law" ? "Sakala timeline" : "Citizen's Charter"}</a></>}>
+          links={<>{safeUrl(k.link) && <a href={safeUrl(k.link)}>Read it</a>}<a href={safeUrl(k.citation)}>{card.promise.kind === "law" ? "MP Lok Seva Guarantee" : "Citizen's Charter"}</a></>}>
           {k.search_id && <SearchId className="mt-3" engine="google_maps_reviews" id={k.search_id} />}
         </PullQuote>
       )}

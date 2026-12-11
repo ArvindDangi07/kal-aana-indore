@@ -35,7 +35,8 @@ _HONORIFICS: Final = r"(?:sir|madam|mam|ma'am|garu|ji|anna|akka|saar)"
 # Capitalised words that follow a role or title word but aren't names.
 _NOT_NAMES: Final = frozenset({
     "Sir", "Madam", "Mam", "Office", "Officer", "Officers", "Official", "Officials", "Team", "Staff", "Room",
-    "Counter", "Floor", "Bangalore", "Bengaluru", "Karnataka", "India", "Government", "Govt", "The", "This",
+    "Counter", "Floor", "Indore", "Madhya", "Pradesh", "Bhopal", "Bangalore", "Bengaluru", "Karnataka", "India",
+    "Government", "Govt", "The", "This",
     "They", "Thank", "Thanks", "Please", "Very", "Good", "Worst", "Best", "Also", "Only", "Electronic", "City",
     "South", "North", "East", "West", "Central", "Online", "Parivahan", "Sarathi", "Vahan", "Google", "Bike",
     "Car", "Passport", "Anything", "Everything", "Nothing", "Inspector", "Agent", "Agents", "Broker", "FULL",

@@ -1,0 +1,1318 @@
+{
+ "city": "Indore",
+ "office_type": "passport",
+ "profile": {
+  "label": "Passport Office",
+  "short": "passport office",
+  "plural": "passport offices",
+  "department": "Ministry of External Affairs",
+  "officer": "Regional Passport Officer",
+  "review_queries": [
+   "phone",
+   "agent",
+   "verification"
+  ],
+  "promise": "the Citizen's Charter",
+  "promise_name": "Passport Seva Citizen's Charter (Ministry of External Affairs)",
+  "directory_url": "https://www.passportindia.gov.in/psp"
+ },
+ "as_of": "2026-12-11",
+ "rules": {
+  "issue_window_days": 365,
+  "min_sample": 10,
+  "recent_days": 730,
+  "breach_margin_pct": 25
+ },
+ "headline": {
+  "offices": 2,
+  "official_phone": 0,
+  "official_landline": 0,
+  "listed": 2,
+  "not_found": [],
+  "listing_no_phone": 1,
+  "listing_official_phone": 0,
+  "listing_phone_shown": 1,
+  "listing_phone_not_in_directory": 0,
+  "shared_listing_numbers": [],
+  "listing_unclaimed": 2,
+  "ai_overviews": 2,
+  "ai_first_number_right": 0,
+  "ai_address_wrong": [],
+  "ai_first_number_from_listing": 1,
+  "bing_checked": 2,
+  "bing_found": 1,
+  "bing_no_phone": 0,
+  "bing_official_phone": 0,
+  "ai_mode_answers": 2,
+  "ai_mode_first_number_right": 0,
+  "ai_mode_address_wrong": [],
+  "citizen_checked": 2,
+  "sampled": 2,
+  "recent_breaches": 0,
+  "enough_evidence": 2
+ },
+ "offices": [
+  {
+   "id": "rpo-bhopal",
+   "code": "",
+   "name": "Regional Passport Office, Bhopal",
+   "display_name": "Regional Passport Office, Bhopal",
+   "office_type": "passport",
+   "aliases": [
+    "RPO Bhopal",
+    "Bhopal Passport Office",
+    "Arera Hills"
+   ],
+   "kind": "RPO",
+   "address": "Behind Paryavas Bhawan, Arera Hills, Bhopal, Madhya Pradesh 462011",
+   "pincode": "462011",
+   "email": "",
+   "source_url": "https://www.passportindia.gov.in/psp",
+   "notes": [
+    "Oversees Indore district. Use national helpline 1800-258-1800 or passportindia.gov.in Grievance portal. Direct office landline and email await manual confirmation on passportindia.gov.in."
+   ],
+   "official_phones": [],
+   "listing": {
+    "data_id": "0x397c426751e2052d:0x8735f26760a776fa",
+    "place_id": "ChIJLQXiUWdCfDkR-nanYGfyNYc",
+    "title": "Passport Seva Kendra",
+    "address": "Dainik Bhaskar Mall, Zone-I, Maharana Pratap Nagar, Bhopal, Madhya Pradesh 462011",
+    "website": "http://passportindia.gov.in/AppOnlineProject/rpo/rpoPages/rpoBhopal/bhopalRPO.html",
+    "rating": 3.6,
+    "reviews": 745,
+    "category": "Passport office",
+    "has_hours": true,
+    "unclaimed": true,
+    "lat": 23.2319081,
+    "lng": 77.4304162,
+    "found_by": "Passport Seva Kendra",
+    "search_id": "6b1bb76f9ae491cd79cbe31b",
+    "match": {
+     "office_id": "rpo-bhopal",
+     "evidence": [
+      "pin",
+      "place"
+     ],
+     "reasons": [
+      "same PIN 462011",
+      "mentions Bhopal"
+     ],
+     "role": "office"
+    },
+    "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJLQXiUWdCfDkR-nanYGfyNYc"
+   },
+   "other_listings": [
+    {
+     "title": "Regional passport Office",
+     "role": "office",
+     "reviews": 214,
+     "unclaimed": true,
+     "phone_display": "1800 258 1800",
+     "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJoaek6PhDfDkRJV6YMqda5vU",
+     "reasons": [
+      "mentions Bhopal"
+     ]
+    }
+   ],
+   "reach": {
+    "score": 56,
+    "basis": "5 of 6 checks",
+    "checks": [
+     {
+      "id": "phone",
+      "label": "Google Maps shows a phone number",
+      "max_points": 25,
+      "passed": false,
+      "detail": "No phone on the listing citizens find first.",
+      "points": 0
+     },
+     {
+      "id": "own_number",
+      "label": "The number shown is the office's own",
+      "max_points": 20,
+      "passed": null,
+      "detail": "No number shown to check.",
+      "points": 0
+     },
+     {
+      "id": "website",
+      "label": "Links to a government website",
+      "max_points": 10,
+      "passed": true,
+      "detail": "http://passportindia.gov.in/AppOnlineProject/rpo/rpoPages/rpoBhopal/bhopalRPO.html",
+      "points": 10
+     },
+     {
+      "id": "hours",
+      "label": "Shows opening hours",
+      "max_points": 10,
+      "passed": true,
+      "detail": "Hours listed.",
+      "points": 10
+     },
+     {
+      "id": "claimed",
+      "label": "Managed by its owner on Google",
+      "max_points": 10,
+      "passed": false,
+      "detail": "Google marks it unclaimed: no verified owner manages the listing.",
+      "points": 0
+     },
+     {
+      "id": "gets_through",
+      "label": "No review in the last 2 years reports failing to get through by phone",
+      "max_points": 25,
+      "passed": true,
+      "detail": "None of 5 reviews mentioning phones or calls do; 2 reviews older than that do.",
+      "points": 25
+     }
+    ]
+   },
+   "sample_size": 30,
+   "window_reviews": 16,
+   "span": [
+    "2026-10-30",
+    "2026-12-08"
+   ],
+   "enough_evidence": true,
+   "problem_reviews": 2,
+   "positive_reviews": 7,
+   "sampled": true,
+   "searched_individually": true,
+   "citizen_checked": true,
+   "issues": [
+    {
+     "category": "unreachable",
+     "label": "Can't reach them by phone",
+     "polarity": "problem",
+     "count": 0,
+     "of": 16,
+     "quotes": [
+      {
+       "review_id": "ChZDSUhNMG9nS0VJQ0FnSURneXBDLVRREAE",
+       "text": "Worst place. Inefficient, ineffective, ruthless, and loathe staff. APO's always busy on phone. People working there are good for nothing. Slow proceedings actually  very slow and staff is very foul and filthy mouthed. Just do not go there if you have any other option. Not able to post without 1star but trust me those people do not deserve even that, they are SLOTHS.",
+       "evidence": "always busy",
+       "date": "2018-03-03",
+       "rating": 1.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSURneXBDLVRREAE!2m1!1s0x0:0x8735f26760a776fa!3m1!1s2@1:CIHM0ogKEICAgIDgypC-TQ%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:phone"
+      },
+      {
+       "review_id": "ChZDSUhNMG9nS0VJQ0FnSURBZ2Q2bFJ3EAE",
+       "text": "They never pick up the call .. I live far away from Bhopal ..I need to know why my application status hasn't updated by them .. I need to appear in GMAT soon .. no verification has done .. now I will take the pain to visit them in vain while I can get the inquiry over phone",
+       "evidence": "never pick up the call",
+       "date": "2017-09-05",
+       "rating": 2.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSURBZ2Q2bFJ3EAE!2m1!1s0x0:0x8735f26760a776fa!3m1!1s2@1:CIHM0ogKEICAgIDAgd6lRw%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:phone"
+      }
+     ]
+    },
+    {
+     "category": "bribe",
+     "label": "Bribe demanded or paid",
+     "polarity": "problem",
+     "count": 0,
+     "of": 16,
+     "quotes": []
+    },
+    {
+     "category": "tout",
+     "label": "Agents or brokers involved",
+     "polarity": "problem",
+     "count": 0,
+     "of": 16,
+     "quotes": []
+    },
+    {
+     "category": "delay",
+     "label": "Waits beyond the promised time",
+     "polarity": "problem",
+     "count": 0,
+     "of": 16,
+     "quotes": [
+      {
+       "review_id": "ChZDSUhNMG9nS0VJQ0FnSUNndU52ck9nEAE",
+       "text": "Edit : 06/Oct/2016\n\nI am sharing this so that, this may help you in getting your passport application clear soon.\n1. This is on First floor near ISBT, Bhopal ; you need not to visit this if you are applying for fresh passport; you have to visit Passport Seva Kendra in DB Mall, Bhopal\n2. This is a government office; even they don't know what they are doing; like they are asking for affidavit; when it is clearly mentioned that an application can do.\n3. They never open on exact time; as expected.\n4. They close at exact time; they have family.\n5. They had called me to apply for re-verification when some one else can do on behalf of me. This was a 5 minutes activity for which I took more than a day.\n6. I will keep you posted about my progress.\n7. Office representative have asked me to prepare an affidavit for non reporting at police station. This not compulsory ; but they insisted. I did this and reported to Assistant passport officer as per my schedule. She was polite took only 1-2 minutes and told me that my file will be dispatched tomorrow.\n*Background*\n2nd September: I applied for passport from Bhopal.\n5th September: Police Verification initiated.\n6th September: I got a call from local police station; I was busy I asked (over phone) them to wait for 2 more days; the representative replied that his boss (may be a constable) will call tomorrow & please take clarity from him.\n7th September: I got a call from local police station; constable has asked me to appear in police station; I was busy I asked (over phone) them to wait for 2 more days; constable replied that if he could he will hold the file for 2 more days.\n8th September: Police has submitted Adverse report for your current Address.\nI got panicked and started calling passport office, bhopal; every day.\nRepresentative told me that they will issue a letter and then along with letter you need to report to Bhopal office. I requested them, then the personnel told me that you can visit us once we receive the physical file.\n\n15th September: Bhopal office have received my file.\n20th September: I went to Bhopal again\n\n23rd September: Status got updated on portal that Show Cause notice needs to be dispatched.\n\n26th September: Status got updated on portal that Show Cause notice needs to be dispatched; latest updated on 26th Sep\n\n27th September: Status got updated on portal that Show Cause notice needs to be dispatched; latest updated on 27th Sep\n\n28th September: Status got updated on portal that Show Cause notice needs to be dispatched; latest updated on 28th Sep\n\n1st Oct: Went for police verification\n\nBelow was Posted 2 weeks earlier from earlier post\n\n1. This is on First floor.\n2. This is a government office; even they dont know what they are doing; like they are asking for affidavit; when it is clearly mentioned that an application can do.\n3. They never open on exact time; as expected\n4. They close at exact time; they have family.\n5. They had called me to apply for re-verification when some one else can do on behalf of me. This was a 5 minutes activity for which I took more than a day.\n6. I will keep you posted about my progress.",
+       "evidence": "more than a day",
+       "date": "2016-09-22",
+       "rating": 2.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSUNndU52ck9nEAE!2m1!1s0x0:0x8735f26760a776fa!3m1!1s2@1:CIHM0ogKEICAgICguNvrOg%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:phone"
+      }
+     ]
+    },
+    {
+     "category": "staff",
+     "label": "Staff absent, rude or unhelpful",
+     "polarity": "problem",
+     "count": 1,
+     "of": 16,
+     "quotes": [
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2xCb2FGY3RRa3RUYWt4dWVHdEtUbkoyTjNOWVNWRRAB",
+       "text": "Staff incompetent. It is the same stereotypical sarkari office that works on their own whims. Does not inform the applicants about all the requisites in one go. They will make you wait, run and just go through a lot of trouble. Pathetic. Understaffed",
+       "evidence": "incompetent",
+       "date": "2026-11-12",
+       "rating": 1.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2xCb2FGY3RRa3RUYWt4dWVHdEtUbkoyTjNOWVNWRRAB!2m1!1s0x0:0x8735f26760a776fa!3m1!1s2@1:CAIQACodChtycF9oOlBoaFctQktTakxueGtKTnJ2N3NYSVE%7C%7C?hl=en-US",
+       "language": "en",
+       "sample": "newest"
+      },
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT21sVGR6Vm5XSGc1WTNSeVUzTmlVMmd3YlRWelJXYxAB",
+       "text": "The staff at the verification zone were quite rude and unprofessional. They were not communicating properly and were speaking to people in a very harsh manner.\n\nEven when all the required documents had already been submitted and everything seemed to be in order, they kept asking people to bring this document or that document, but without properly explaining what was actually missing. Staff dealing with the public should communicate more respectfully and clearly instead of behaving this way.",
+       "evidence": "rude",
+       "date": "2026-09-18",
+       "rating": 1.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21sVGR6Vm5XSGc1WTNSeVUzTmlVMmd3YlRWelJXYxAB!2m1!1s0x0:0x8735f26760a776fa!3m1!1s2@1:CAIQACodChtycF9oOmlTdzVnWHg5Y3RyU3NiU2gwbTVzRWc%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:verification"
+      },
+      {
+       "review_id": "ChdDSUhNMG9nS0VJQ0FnSUQ2ako2RV93RRAB",
+       "text": "I contacted the helpline number for bhopal RPO. The guy was very rude. I just had query regarding my application. He hung up my phone without answering my question.Please just tell these helper to be a little patient and talk calmly",
+       "evidence": "rude",
+       "date": "2021-09-22",
+       "rating": 1.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChdDSUhNMG9nS0VJQ0FnSUQ2ako2RV93RRAB!2m1!1s0x0:0x8735f26760a776fa!3m1!1s2@1:CIHM0ogKEICAgID6jJ6E_wE%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:phone"
+      }
+     ]
+    },
+    {
+     "category": "portal",
+     "label": "Portal, server or website failures",
+     "polarity": "problem",
+     "count": 0,
+     "of": 16,
+     "quotes": []
+    },
+    {
+     "category": "closed",
+     "label": "Closed or not keeping its hours",
+     "polarity": "problem",
+     "count": 0,
+     "of": 16,
+     "quotes": []
+    },
+    {
+     "category": "queue",
+     "label": "Long queues and waiting",
+     "polarity": "problem",
+     "count": 1,
+     "of": 16,
+     "quotes": [
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT214WE5sZ3lTRUk1VFhGcGRGSmFkSE10Wm1odFNVRRAB",
+       "text": "There is no proper verification at the counter. The lady ( verma) at the verification  counter and asked me to go to next counter even if there was requirement of documents. Even she had not done scanning of documents properly.It took me almost 4 to 5 hours for entire process for renewal of passport. Since they took random tokens and staff was less.  They were not  giving exact time and sequence of token. Even for the Xerox, that lady asking for cash, they are not accepting online payment also if requested, it was failed.",
+       "evidence": "took me almost 4 to 5 hours",
+       "date": "2026-11-20",
+       "rating": 2.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT214WE5sZ3lTRUk1VFhGcGRGSmFkSE10Wm1odFNVRRAB!2m1!1s0x0:0x8735f26760a776fa!3m1!1s2@1:CAIQACodChtycF9oOmxXNlgySEI5TXFpdFJadHMtZmhtSUE%7C%7C?hl=en-US",
+       "language": "en",
+       "sample": "newest"
+      },
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT21zeFExaFhaRkZXY1ZwWFJFUnVkVmsyYTB4dFRrRRAB",
+       "text": "My recent experience at the Passport Seva Kendra (PSK) was absolutely outstanding and highly positive. People often associate government offices with endless queues and slow service, but this passport office completely shatters that old stereotype. The management, organization, and most importantly, the behavior of the staff here are truly commendable.\n\nFrom the moment you step into the office, the first thing that catches your attention is the impeccable organization and cleanliness. The entire premises are exceptionally well-maintained. Clear signage and directions are displayed at every counter, ensuring that first-time visitors never feel lost. Thanks to the efficient digital token system, the entire process moves forward smoothly without any chaos or confusion.\n\nThe biggest asset of this office is undeniably its staff. Every employee is highly professional, efficient, and polite. While people often expect bureaucratic coldness at government centers, the staff here is incredibly kind, patient, and helpful. During my document verification, when I made a minor error, the officer on duty didn't get annoyed. Instead, they calmly and politely guided me on how to correct it.\n\nEvery official at the counters maintained a welcoming smile, which instantly put anxious applicants at ease. I also noticed that senior citizens and parents with young children were given special priority, which reflects the deep empathy and sensitivity of the workforce.\n\nMy entire process—from the initial token desk to the final exit verification—was completed in just about 45 minutes. Witnessing such incredible punctuality and speed of work was a truly refreshing experience.In short, this passport office sets a gold standard for public service. If you are visiting this branch for your passport work, you can come with complete peace of mind. The excellent management and courteous staff will ensure your visit is entirely hassle-free.",
+       "evidence": "endless queues",
+       "date": "2026-09-14",
+       "rating": 4.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21zeFExaFhaRkZXY1ZwWFJFUnVkVmsyYTB4dFRrRRAB!2m1!1s0x0:0x8735f26760a776fa!3m1!1s2@1:CAIQACodChtycF9oOmsxQ1hXZFFWcVpXRERudVk2a0xtTkE%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:verification"
+      }
+     ]
+    },
+    {
+     "category": "helpful",
+     "label": "Helpful, quick service",
+     "polarity": "positive",
+     "count": 7,
+     "of": 16,
+     "quotes": [
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT25CdmRGQTVXa3gxYW10TkxWSmZaRXRrUTFsUk1IYxAB",
+       "text": "Helpful staff",
+       "evidence": "Helpful",
+       "date": "2026-12-06",
+       "rating": 5.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT25CdmRGQTVXa3gxYW10TkxWSmZaRXRrUTFsUk1IYxAB!2m1!1s0x0:0x8735f26760a776fa!3m1!1s2@1:CAIQACodChtycF9oOnBvdFA5Wkx1amtNLVJfZEtkQ1lRMHc%7C%7C?hl=en-US",
+       "language": "en",
+       "sample": "newest"
+      },
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2twQmRsZExVbTVaZWxWSGRrZEhSbmszZEZjNVZWRRAB",
+       "text": "Quick service",
+       "evidence": "Quick service",
+       "date": "2026-12-02",
+       "rating": 5.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2twQmRsZExVbTVaZWxWSGRrZEhSbmszZEZjNVZWRRAB!2m1!1s0x0:0x8735f26760a776fa!3m1!1s2@1:CAIQACodChtycF9oOkpBdldLUm5ZelVHdkdHRnk3dFc5VVE%7C%7C?hl=en-US",
+       "language": "en",
+       "sample": "newest"
+      },
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT21KWE5qRllSVUpEVlRoUlNHbzNkUzFvZVdWS2JIYxAB",
+       "text": "Excellent services. Both the TCS / PWC and Passport officers are very prompt and swift in attending.\nThey have also deployed floor executives, who are very helpful in case of any quary. My special mention goes, to a female executive, who had been  very helpful and guiding in movements to different level of desks, in A, B and C corrodors.",
+       "evidence": "Excellent",
+       "date": "2026-12-01",
+       "rating": 5.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21KWE5qRllSVUpEVlRoUlNHbzNkUzFvZVdWS2JIYxAB!2m1!1s0x0:0x8735f26760a776fa!3m1!1s2@1:CAIQACodChtycF9oOmJXNjFYRUJDVThRSGo3dS1oeWVKbHc%7C%7C?hl=en-US",
+       "language": "en",
+       "sample": "newest"
+      }
+     ]
+    }
+   ],
+   "breaches": [],
+   "agent_waits": [],
+   "older_breaches": 0,
+   "ai_overview": {
+    "text": "The Regional passport Office in Bhopal can be reached at the National Call Centre toll-free number [Highlight start] +91 1800 258 1800 [Highlight end] (8:00 AM to 10:00 PM) or at 0755-2602998 for general queries.\nToll-Free National Call Centre: +91 1800 258 1800\nLocal / General Queries: 0755-2602998\nAddress: 17, Jail Rd, Arera Hills, Bhopal, Madhya Pradesh 462027\nWebsite: Passport Seva\nAre you calling about a specific passport issue (like application status, police verification, or an urgent appointment) so I can share the exact next steps or relevant portal details?",
+    "first_number": {
+     "phone": "+9118002581800",
+     "display": "1800 258 1800",
+     "kind": "toll_free",
+     "surface": "ai_overview",
+     "source": "AI Overview",
+     "verdict": "department helpline",
+     "detail": "a department-wide helpline"
+    },
+    "searched_on": "2026-12-11",
+    "numbers": [
+     {
+      "phone": "+9118002581800",
+      "display": "1800 258 1800",
+      "kind": "toll_free",
+      "surface": "ai_overview",
+      "source": "AI Overview",
+      "verdict": "department helpline",
+      "detail": "a department-wide helpline"
+     },
+     {
+      "phone": "",
+      "display": "0755 260 2998",
+      "kind": "landline",
+      "surface": "ai_overview",
+      "source": "AI Overview",
+      "verdict": "not in the directory",
+      "detail": "not in the official directory"
+     }
+    ],
+    "pincodes": [],
+    "address_matches": null,
+    "references": [
+     [
+      "Regional passport Office",
+      "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWg2ZGh3XzFkGAo"
+     ],
+     [
+      "National Call Centre Timings - Passport Seva",
+      "https://www.passportindia.gov.in/psp/CallCenter"
+     ],
+     [
+      "Call Centre - Passport Seva",
+      "https://www.passportindia.gov.in/psp/FaqCallCentre"
+     ]
+    ],
+    "search_id": "6b1bb78b1e04ee0ba40515e9",
+    "query": "Regional Passport Office, Bhopal phone number",
+    "repeats_listing_number": false
+   },
+   "ai_mode": {
+    "text": "The toll-free helpline number for Passport Seva (which covers the Regional Passport Office, Bhopal) is [Highlight start] 1800-258-1800 [Highlight end] .\nHelpline Number: 1800-258-1800 (National Call Center)\nOfficial Portal: Passport Seva Bhopal\nEnquiry Hours: Working days from 10:00 AM to 1:30 PM\nIf you tell me what you need help with (application status, appointment slot, police verification, or a local Passport Seva Kendra near Indore), I can point you to the right next step or nearest option.",
+    "first_number": {
+     "phone": "+9118002581800",
+     "display": "1800 258 1800",
+     "kind": "toll_free",
+     "surface": "ai_mode",
+     "source": "AI Mode",
+     "verdict": "department helpline",
+     "detail": "a department-wide helpline"
+    },
+    "searched_on": "2026-12-11",
+    "numbers": [
+     {
+      "phone": "+9118002581800",
+      "display": "1800 258 1800",
+      "kind": "toll_free",
+      "surface": "ai_mode",
+      "source": "AI Mode",
+      "verdict": "department helpline",
+      "detail": "a department-wide helpline"
+     }
+    ],
+    "pincodes": [],
+    "address_matches": null,
+    "references": [
+     [
+      "Bhopal",
+      "https://www.passportindia.gov.in/psp/RPO/BhopalRPO"
+     ],
+     [
+      "Passport Seva Kendra",
+      "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWhia2I0d3RxGAo"
+     ]
+    ],
+    "search_id": "6b1bb7905e3c5ca2ab4550f5"
+   },
+   "citizen_search": {
+    "query": "Regional Passport Office, Bhopal phone number",
+    "search_id": "6b1bb78b1e04ee0ba40515e9",
+    "numbers": [
+     {
+      "phone": "+9118002581800",
+      "display": "1800 258 1800",
+      "kind": "toll_free",
+      "surface": "local_pack",
+      "source": "Regional passport Office",
+      "verdict": "department helpline",
+      "detail": "a department-wide helpline"
+     }
+    ]
+   },
+   "bing": {
+    "found": false,
+    "title": "",
+    "how": "",
+    "search_id": "6b1bb79b7e7028f12ca25043",
+    "query": "Regional Passport Office, Bhopal",
+    "phone_display": "",
+    "phone_verdict": null
+   },
+   "trail": [
+    {
+     "engine": "google_maps",
+     "purpose": "Maps search for this office: \"Regional Passport Office, Bhopal, Indore\"",
+     "search_id": "6b1bb7712f08578548848fc3",
+     "searched_at": "2026-12-11 08:42 UTC"
+    },
+    {
+     "engine": "google_maps_reviews",
+     "purpose": "Newest reviews of its listing",
+     "search_id": "6b1bb773a4e3cf2239ef2625",
+     "searched_at": "2026-12-11 08:42 UTC"
+    },
+    {
+     "engine": "google_maps_reviews",
+     "purpose": "Newest reviews of its listing, next page",
+     "search_id": "6b1bb777430875c759c0f1ce",
+     "searched_at": "2026-12-11 08:42 UTC"
+    },
+    {
+     "engine": "google_maps_reviews",
+     "purpose": "Reviews of its listing mentioning \"phone\"",
+     "search_id": "6b1bb77d6771802d749649f0",
+     "searched_at": "2026-12-11 08:42 UTC"
+    },
+    {
+     "engine": "google_maps_reviews",
+     "purpose": "Reviews of its listing mentioning \"agent\"",
+     "search_id": "6b1bb77eeb46ef5d258d282b",
+     "searched_at": "2026-12-11 08:42 UTC"
+    },
+    {
+     "engine": "google_maps_reviews",
+     "purpose": "Reviews of its listing mentioning \"verification\"",
+     "search_id": "6b1bb77f3f3fe89cd578da5d",
+     "searched_at": "2026-12-11 08:42 UTC"
+    },
+    {
+     "engine": "google_maps_reviews",
+     "purpose": "Newest reviews of another of its listings",
+     "search_id": "6b1bb7818bed6d3502fadb42",
+     "searched_at": "2026-12-11 08:42 UTC"
+    },
+    {
+     "engine": "google",
+     "purpose": "Google Search, as a citizen: \"Regional Passport Office, Bhopal phone number\"",
+     "search_id": "6b1bb78b1e04ee0ba40515e9",
+     "searched_at": "2026-12-11 08:42 UTC"
+    },
+    {
+     "engine": "google_ai_overview",
+     "purpose": "Google's AI Overview for that search",
+     "search_id": "6b1bb78ca4e3cf0c61c1c2c2",
+     "searched_at": "2026-12-11 08:42 UTC"
+    },
+    {
+     "engine": "google_ai_mode",
+     "purpose": "The same question in Google's AI Mode",
+     "search_id": "6b1bb7905e3c5ca2ab4550f5",
+     "searched_at": "2026-12-11 08:42 UTC"
+    },
+    {
+     "engine": "bing_maps",
+     "purpose": "Bing Maps, the same office: \"Regional Passport Office, Bhopal\"",
+     "search_id": "6b1bb79b7e7028f12ca25043",
+     "searched_at": "2026-12-11 08:43 UTC"
+    }
+   ],
+   "busy": null
+  },
+  {
+   "id": "psk-indore",
+   "code": "",
+   "name": "Passport Seva Kendra, Indore",
+   "display_name": "Passport Seva Kendra, Indore",
+   "office_type": "passport",
+   "aliases": [
+    "PSK Indore",
+    "Indore Passport Office",
+    "Nipania",
+    "Apollo DB City",
+    "Gold Plaza",
+    "Piplihana"
+   ],
+   "kind": "PSK",
+   "address": "2nd Floor, Gold Plaza, Apollo DB City, Nipania, Indore, Madhya Pradesh 452010",
+   "pincode": "452010",
+   "email": "",
+   "source_url": "https://www.passportindia.gov.in/psp",
+   "notes": [
+    "Main PSK serving Indore (relocated from Piplihana to Apollo DB City, Nipania). Direct phone number awaits manual confirmation on passportindia.gov.in; use national helpline 1800-258-1800. Coordinates mark Nipania locality, not exact Gold Plaza entrance."
+   ],
+   "official_phones": [],
+   "listing": {
+    "data_id": "0x3962e3276da2c9b9:0xac98318dd7d781c0",
+    "place_id": "ChIJucmibSfjYjkRwIHX140xmKw",
+    "title": "Passport Seva Kendra, Indore",
+    "address": "2nd Floor, Gold Plaza, Apollo DB City, Nipania, Indore, Madhya Pradesh 452010",
+    "website": "http://passportindia.gov.in/",
+    "rating": 3.6,
+    "reviews": 640,
+    "category": "Passport office",
+    "has_hours": true,
+    "unclaimed": true,
+    "lat": 22.759110699999997,
+    "lng": 75.92227009999999,
+    "found_by": "Passport Seva Kendra",
+    "search_id": "6b1bb76f9ae491cd79cbe31b",
+    "match": {
+     "office_id": "psk-indore",
+     "evidence": [
+      "pin",
+      "place"
+     ],
+     "reasons": [
+      "same PIN 452010",
+      "mentions Nipania"
+     ],
+     "role": "office"
+    },
+    "maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJucmibSfjYjkRwIHX140xmKw",
+    "phone_display": "1800 258 1800",
+    "phone_verdict": "department helpline",
+    "phone_detail": "a department-wide helpline"
+   },
+   "other_listings": [],
+   "reach": {
+    "score": 60,
+    "basis": "5 of 6 checks",
+    "checks": [
+     {
+      "id": "phone",
+      "label": "Google Maps shows a phone number",
+      "max_points": 25,
+      "passed": true,
+      "detail": "1800 258 1800",
+      "points": 25
+     },
+     {
+      "id": "own_number",
+      "label": "The number shown is the office's own",
+      "max_points": 20,
+      "passed": false,
+      "detail": "1800 258 1800 is a department-wide helpline, not this office.",
+      "points": 0
+     },
+     {
+      "id": "website",
+      "label": "Links to a government website",
+      "max_points": 10,
+      "passed": true,
+      "detail": "http://passportindia.gov.in/",
+      "points": 10
+     },
+     {
+      "id": "hours",
+      "label": "Shows opening hours",
+      "max_points": 10,
+      "passed": true,
+      "detail": "Hours listed.",
+      "points": 10
+     },
+     {
+      "id": "claimed",
+      "label": "Managed by its owner on Google",
+      "max_points": 10,
+      "passed": false,
+      "detail": "Google marks it unclaimed: no verified owner manages the listing.",
+      "points": 0
+     },
+     {
+      "id": "gets_through",
+      "label": "No review in the last 2 years reports failing to get through by phone",
+      "max_points": 25,
+      "passed": null,
+      "detail": "2 reviews mention phones or calls (at least 3 needed to pass).",
+      "points": 0
+     }
+    ]
+   },
+   "sample_size": 30,
+   "window_reviews": 12,
+   "span": [
+    "2026-10-19",
+    "2026-12-09"
+   ],
+   "enough_evidence": true,
+   "problem_reviews": 1,
+   "positive_reviews": 4,
+   "sampled": true,
+   "searched_individually": true,
+   "citizen_checked": true,
+   "issues": [
+    {
+     "category": "unreachable",
+     "label": "Can't reach them by phone",
+     "polarity": "problem",
+     "count": 0,
+     "of": 12,
+     "quotes": []
+    },
+    {
+     "category": "bribe",
+     "label": "Bribe demanded or paid",
+     "polarity": "problem",
+     "count": 0,
+     "of": 12,
+     "quotes": []
+    },
+    {
+     "category": "tout",
+     "label": "Agents or brokers involved",
+     "polarity": "problem",
+     "count": 0,
+     "of": 12,
+     "quotes": [
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT20xM00wTktUM1pITW5KRlR6TlBUa1F5T0VsVlNXYxAB",
+       "text": "Very rude staff reminds me  passport offices around year 2000. No waiting area for person accompanying. Passport guidelines are still complicated but this center is adding in it. One agent below the office is charging 50 Rs. for Aadhar print out and 300 for e verified Aadhar.",
+       "evidence": "agent",
+       "date": "2026-06-12",
+       "rating": 1.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT20xM00wTktUM1pITW5KRlR6TlBUa1F5T0VsVlNXYxAB!2m1!1s0x0:0xac98318dd7d781c0!3m1!1s2@1:CAIQACodChtycF9oOm13M0NKT3ZHMnJFTzNPTkQyOElVSWc%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:agent"
+      },
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT21nMFVqTnpVREkyYVc1MlZ6QlNXa28xUkRoQlZGRRAB",
+       "text": "Most efficient PSK. On the date of appointment, entire process.... from right entering the office to exit (after all due processing) took just 21 minutes. Totally hastlefree experience. It is only when applicants are short of documentation, the process gets delayed. It is, therefore, advised to strictly follow all the guidelines mentioned in Passport Seva website and avoid engaging any agent or middleman.",
+       "evidence": "agent",
+       "date": "2025-10-24",
+       "rating": 5.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21nMFVqTnpVREkyYVc1MlZ6QlNXa28xUkRoQlZGRRAB!2m1!1s0x0:0xac98318dd7d781c0!3m1!1s2@1:CAIQACodChtycF9oOmg0UjNzUDI2aW52VzBSWko1RDhBVFE%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:agent"
+      },
+      {
+       "review_id": "ChZDSUhNMG9nS0VJQ0FnSURKN0lHT1NREAE",
+       "text": "Please hire an agent and let him do the most work for you . I wasted 4000 rupees because the staff was not able to explain things properly . At the end i had to go agent for further help .",
+       "evidence": "agent",
+       "date": "2023-07-12",
+       "rating": 1.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSURKN0lHT1NREAE!2m1!1s0x0:0xac98318dd7d781c0!3m1!1s2@1:CIHM0ogKEICAgIDJ7IGOSQ%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:agent"
+      }
+     ]
+    },
+    {
+     "category": "delay",
+     "label": "Waits beyond the promised time",
+     "polarity": "problem",
+     "count": 0,
+     "of": 12,
+     "quotes": [
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT21nMFVqTnpVREkyYVc1MlZ6QlNXa28xUkRoQlZGRRAB",
+       "text": "Most efficient PSK. On the date of appointment, entire process.... from right entering the office to exit (after all due processing) took just 21 minutes. Totally hastlefree experience. It is only when applicants are short of documentation, the process gets delayed. It is, therefore, advised to strictly follow all the guidelines mentioned in Passport Seva website and avoid engaging any agent or middleman.",
+       "evidence": "delayed",
+       "date": "2025-10-24",
+       "rating": 5.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21nMFVqTnpVREkyYVc1MlZ6QlNXa28xUkRoQlZGRRAB!2m1!1s0x0:0xac98318dd7d781c0!3m1!1s2@1:CAIQACodChtycF9oOmg0UjNzUDI2aW52VzBSWko1RDhBVFE%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:agent"
+      }
+     ]
+    },
+    {
+     "category": "staff",
+     "label": "Staff absent, rude or unhelpful",
+     "polarity": "problem",
+     "count": 0,
+     "of": 12,
+     "quotes": [
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT21oaVJXMHRNbXRNYWtJdE1HeDZOMWgzTjJaNmRuYxAB",
+       "text": "Unnecessarily delaying the process.\nGenerally, no PV is required in case of minor children up to the age of 18 years (validity of Passport limited to 5 years) whose either or both parents hold a valid Passport and the name of either parent is mentioned in his/her spouse′s Passport but Indore PSK is putting each and every minors application for pre Police verification even if the minor is of only 2 days old.\n\nMumbai PSK is 100 times better than Indore.\n\nIndore PSK is like a general government office with Rude staff.",
+       "evidence": "Rude",
+       "date": "2026-06-18",
+       "rating": 1.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21oaVJXMHRNbXRNYWtJdE1HeDZOMWgzTjJaNmRuYxAB!2m1!1s0x0:0xac98318dd7d781c0!3m1!1s2@1:CAIQACodChtycF9oOmhiRW0tMmtMakItMGx6N1h3N2Z6dnc%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:verification"
+      },
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT20xM00wTktUM1pITW5KRlR6TlBUa1F5T0VsVlNXYxAB",
+       "text": "Very rude staff reminds me  passport offices around year 2000. No waiting area for person accompanying. Passport guidelines are still complicated but this center is adding in it. One agent below the office is charging 50 Rs. for Aadhar print out and 300 for e verified Aadhar.",
+       "evidence": "rude",
+       "date": "2026-06-12",
+       "rating": 1.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT20xM00wTktUM1pITW5KRlR6TlBUa1F5T0VsVlNXYxAB!2m1!1s0x0:0xac98318dd7d781c0!3m1!1s2@1:CAIQACodChtycF9oOm13M0NKT3ZHMnJFTzNPTkQyOElVSWc%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:agent"
+      },
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT21WTFdIUnhSR3hOU21rd1EyTXlNMVl6UkdWaFJrRRAB",
+       "text": "Today I visited the office for passport renewal. In the beginning, I faced issues during document verification because I didn’t have my marriage certificate, and this wasn’t clearly mentioned beforehand. I had to call my husband to the office, we both signed the documents, and then I got Aadhaar verification done through MP Online. However, the staff at Counter A was a bit rude, didn’t guide properly regarding signatures, and kept sending me repeatedly to Counter B. My experience at Counter B was also not great, but in the end, the staff at Counter C was very supportive and completed the process quickly. I hope the process improves in the future, as the staff guidance and document list should be made clearer in advance.",
+       "evidence": "rude",
+       "date": "2026-06-08",
+       "rating": 2.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21WTFdIUnhSR3hOU21rd1EyTXlNMVl6UkdWaFJrRRAB!2m1!1s0x0:0xac98318dd7d781c0!3m1!1s2@1:CAIQACodChtycF9oOmVLWHRxRGxNSmkwQ2MyM1YzRGVhRkE%7C%7C?hl=en",
+       "language": "en",
+       "sample": "query:verification"
+      }
+     ]
+    },
+    {
+     "category": "portal",
+     "label": "Portal, server or website failures",
+     "polarity": "problem",
+     "count": 0,
+     "of": 12,
+     "quotes": []
+    },
+    {
+     "category": "closed",
+     "label": "Closed or not keeping its hours",
+     "polarity": "problem",
+     "count": 0,
+     "of": 12,
+     "quotes": []
+    },
+    {
+     "category": "queue",
+     "label": "Long queues and waiting",
+     "polarity": "problem",
+     "count": 1,
+     "of": 12,
+     "quotes": [
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2tSbk9VbFhWMnAwZGtGaWVqSnhaMU56U2pjMk0wRRAB",
+       "text": "Even though there is an appointment system in place, we still have to stand in long queues. What is the point of booking an appointment if we still have to wait for our turn? This is a complete waste of time and reflects poor management.",
+       "evidence": "long queues",
+       "date": "2026-10-19",
+       "rating": 1.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2tSbk9VbFhWMnAwZGtGaWVqSnhaMU56U2pjMk0wRRAB!2m1!1s0x0:0xac98318dd7d781c0!3m1!1s2@1:CAIQACodChtycF9oOkRnOUlXV2p0dkFiejJxZ1NzSjc2M0E%7C%7C?hl=en-US",
+       "language": "en",
+       "sample": "newest"
+      }
+     ]
+    },
+    {
+     "category": "helpful",
+     "label": "Helpful, quick service",
+     "polarity": "positive",
+     "count": 4,
+     "of": 12,
+     "quotes": [
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2xOaVdHdHRkVEJHY0VSSGVUTlFOVU5STWpWTlltYxAB",
+       "text": "Fast working humble staff. Nice building sufficient parking.",
+       "evidence": "humble",
+       "date": "2026-12-08",
+       "rating": 5.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2xOaVdHdHRkVEJHY0VSSGVUTlFOVU5STWpWTlltYxAB!2m1!1s0x0:0xac98318dd7d781c0!3m1!1s2@1:CAIQACodChtycF9oOlNiWGttdTBGcERHeTNQNUNRMjVNYmc%7C%7C?hl=en-US",
+       "language": "en",
+       "sample": "newest"
+      },
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2pSZlFrZE5ZV1JIVFdOcVZuVlVORFZmVFVjeU9GRRAB",
+       "text": "Had a great experience at the Passport Office! The entire process was smooth, well-organized, and hassle-free. The staff was polite, helpful, and cooperative. Everything was handled efficiently, making the overall experience pleasant. Really appreciate the professionalism and excellent service. Thank you for making the process so convenient!",
+       "evidence": "smooth",
+       "date": "2026-11-15",
+       "rating": 4.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2pSZlFrZE5ZV1JIVFdOcVZuVlVORFZmVFVjeU9GRRAB!2m1!1s0x0:0xac98318dd7d781c0!3m1!1s2@1:CAIQACodChtycF9oOjRfQkdNYWRHTWNqVnVUNDVfTUcyOFE%7C%7C?hl=en-US",
+       "language": "en",
+       "sample": "newest"
+      },
+      {
+       "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2swNFZHaHBWMGN5YUdSS1VIbENUMVpyTVU4NExXYxAB",
+       "text": "Good experience and fast service",
+       "evidence": "Good experience",
+       "date": "2026-11-04",
+       "rating": 5.0,
+       "link": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT2swNFZHaHBWMGN5YUdSS1VIbENUMVpyTVU4NExXYxAB!2m1!1s0x0:0xac98318dd7d781c0!3m1!1s2@1:CAIQACodChtycF9oOk04VGhpV0cyaGRKUHlCT1ZrMU84LWc%7C%7C?hl=en-US",
+       "language": "en",
+       "sample": "newest"
+      }
+     ]
+    }
+   ],
+   "breaches": [],
+   "agent_waits": [],
+   "older_breaches": 0,
+   "ai_overview": {
+    "text": "The toll-free helpline number for Passport Seva Kendra, Indore is [Highlight start] 1800 258 1800 [Highlight end] .\nAddress: 2nd Floor, Gold Plaza, Apollo DB City, Nipania, Indore, Madhya Pradesh 452010\nHours: Monday–Friday, 9:30 AM – 4:30 PM\nPortal: Passport Seva\nAre you trying to book an appointment , track an application , or check required documents so I can point you to the right next step?",
+    "first_number": {
+     "phone": "+9118002581800",
+     "display": "1800 258 1800",
+     "kind": "toll_free",
+     "surface": "ai_overview",
+     "source": "AI Overview",
+     "verdict": "department helpline",
+     "detail": "a department-wide helpline"
+    },
+    "searched_on": "2026-12-11",
+    "numbers": [
+     {
+      "phone": "+9118002581800",
+      "display": "1800 258 1800",
+      "kind": "toll_free",
+      "surface": "ai_overview",
+      "source": "AI Overview",
+      "verdict": "department helpline",
+      "detail": "a department-wide helpline"
+     }
+    ],
+    "pincodes": [],
+    "address_matches": null,
+    "references": [
+     [
+      "Call Centre - Passport Seva",
+      "https://www.passportindia.gov.in/psp/FaqCallCentre"
+     ],
+     [
+      "Passport Seva Kendra, Indore",
+      "https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMWM2N3gzNnBmGAo"
+     ],
+     [
+      "Top Passport Centres in Mr 10 Rd - Indore - Justdial",
+      "https://www.justdial.com/Indore/Passport-Centres-in-Mr-10-Rd/nct-11023266"
+     ]
+    ],
+    "search_id": "6b1bb79340fad4db6eadec21",
+    "query": "Passport Seva Kendra, Indore phone number",
+    "repeats_listing_number": true
+   },
+   "ai_mode": {
+    "text": "Passport Seva Kendras do not publish direct local front-desk phone numbers for general inquiries—all passport assistance in Indore (under Regional Passport Office, Bhopal) goes through the toll-free National Call Centre at [Highlight start] 1800-258-1800 [Highlight end] .\nNational Call Centre (Toll-Free): 1800-258-1800 (live support 8:00 AM – 10:00 PM; 24/7 automated IVRS)\nListed PSK / RPO Numbers: 0755-2602998 (PSK listing) and 0755-2774278 / 0755-4140085 (RPO Bhopal)\nOfficial Portal: Check updates or contact options on the Passport Seva Contact Us Page.\nIf you let me know what you need help with (appointment rescheduling, application status, document check, or visiting the center), I can point you to the fastest option.",
+    "first_number": {
+     "phone": "+9118002581800",
+     "display": "1800 258 1800",
+     "kind": "toll_free",
+     "surface": "ai_mode",
+     "source": "AI Mode",
+     "verdict": "department helpline",
+     "detail": "a department-wide helpline"
+    },
+    "searched_on": "2026-12-11",
+    "numbers": [
+     {
+      "phone": "+9118002581800",
+      "display": "1800 258 1800",
+      "kind": "toll_free",
+      "surface": "ai_mode",
+      "source": "AI Mode",
+      "verdict": "department helpline",
+      "detail": "a department-wide helpline"
+     },
+     {
+      "phone": "",
+      "display": "0755 260 2998",
+      "kind": "landline",
+      "surface": "ai_mode",
+      "source": "AI Mode",
+      "verdict": "not in the directory",
+      "detail": "not in the official directory"
+     },
+     {
+      "phone": "",
+      "display": "0755 277 4278",
+      "kind": "landline",
+      "surface": "ai_mode",
+      "source": "AI Mode",
+      "verdict": "not in the directory",
+      "detail": "not in the official directory"
+     },
+     {
+      "phone": "",
+      "display": "0755 414 0085",
+      "kind": "landline",
+      "surface": "ai_mode",
+      "source": "AI Mode",
+      "verdict": "not in the directory",
+      "detail": "not in the official directory"
+     }
+    ],
+    "pincodes": [],
+    "address_matches": null,
+    "references": [
+     [
+      "Contact Us - Passport Seva",
+      "https://www.passportindia.gov.in/psp/contactUs"
+     ],
+     [
+      "Passport Office Indore - Address and Contact Details - BankBazaar",
+      "https://www.bankbazaar.com/passport/passport-office-indore.html"
+     ]
+    ],
+    "search_id": "6b1bb797dd17b1831f521250"
+   },
+   "citizen_search": {
+    "query": "Passport Seva Kendra, Indore phone number",
+    "search_id": "6b1bb79340fad4db6eadec21",
+    "numbers": [
+     {
+      "phone": "+9118002581800",
+      "display": "1800 258 1800",
+      "kind": "toll_free",
+      "surface": "knowledge_graph",
+      "source": "Passport Seva Kendra, Indore",
+      "verdict": "department helpline",
+      "detail": "a department-wide helpline"
+     }
+    ]
+   },
+   "bing": {
+    "found": true,
+    "title": "Passport Seva Kendra, Indore",
+    "how": "2 m from its Google Maps listing",
+    "search_id": "6b1bb79c346aa67222d50064",
+    "query": "Passport Seva Kendra, Indore",
+    "phone_display": "1800 258 1800",
+    "phone_verdict": "department helpline"
+   },
+   "trail": [
+    {
+     "engine": "google_maps",
+     "purpose": "Maps search for this office: \"Passport Seva Kendra, Indore, Indore\"",
+     "search_id": "6b1bb772ba172ce53742d330",
+     "searched_at": "2026-12-11 08:42 UTC"
+    },
+    {
+     "engine": "google_maps_reviews",
+     "purpose": "Newest reviews of its listing",
+     "search_id": "6b1bb782b84bf9baebd57ccf",
+     "searched_at": "2026-12-11 08:42 UTC"
+    },
+    {
+     "engine": "google_maps_reviews",
+     "purpose": "Newest reviews of its listing, next page",
+     "search_id": "6b1bb786c9d30dfec570c80c",
+     "searched_at": "2026-12-11 08:42 UTC"
+    },
+    {
+     "engine": "google_maps_reviews",
+     "purpose": "Reviews of its listing mentioning \"phone\"",
+     "search_id": "6b1bb7868d42f872e7a18799",
+     "searched_at": "2026-12-11 08:42 UTC"
+    },
+    {
+     "engine": "google_maps_reviews",
+     "purpose": "Reviews of its listing mentioning \"agent\"",
+     "search_id": "6b1bb788bbd349579a6e1c57",
+     "searched_at": "2026-12-11 08:42 UTC"
+    },
+    {
+     "engine": "google_maps_reviews",
+     "purpose": "Reviews of its listing mentioning \"verification\"",
+     "search_id": "6b1bb789961621ea4d8aa34f",
+     "searched_at": "2026-12-11 08:42 UTC"
+    },
+    {
+     "engine": "google",
+     "purpose": "Google Search, as a citizen: \"Passport Seva Kendra, Indore phone number\"",
+     "search_id": "6b1bb79340fad4db6eadec21",
+     "searched_at": "2026-12-11 08:42 UTC"
+    },
+    {
+     "engine": "google_ai_overview",
+     "purpose": "Google's AI Overview for that search",
+     "search_id": "6b1bb7946114bd88727a8ac6",
+     "searched_at": "2026-12-11 08:43 UTC"
+    },
+    {
+     "engine": "google_ai_mode",
+     "purpose": "The same question in Google's AI Mode",
+     "search_id": "6b1bb797dd17b1831f521250",
+     "searched_at": "2026-12-11 08:43 UTC"
+    },
+    {
+     "engine": "bing_maps",
+     "purpose": "Bing Maps, the same office: \"Passport Seva Kendra, Indore\"",
+     "search_id": "6b1bb79c346aa67222d50064",
+     "searched_at": "2026-12-11 08:43 UTC"
+    }
+   ],
+   "busy": null
+  }
+ ],
+ "timelines": [
+  {
+   "id": "passport-fresh",
+   "office_type": "passport",
+   "name": "Fresh passport (normal)",
+   "days": 30,
+   "source_url": "https://services1.passportindia.gov.in/AppOnlineProject/pdf/Citizen_Charter.pdf",
+   "unit": "working days",
+   "page": null,
+   "condition": "",
+   "excludes": "police verification period",
+   "citation": "https://services1.passportindia.gov.in/AppOnlineProject/pdf/Citizen_Charter.pdf",
+   "limit": "30 working days"
+  },
+  {
+   "id": "passport-reissue",
+   "office_type": "passport",
+   "name": "Passport re-issue (no pre-police verification needed)",
+   "days": 7,
+   "source_url": "https://services1.passportindia.gov.in/AppOnlineProject/pdf/Citizen_Charter.pdf",
+   "unit": "working days",
+   "page": null,
+   "condition": "",
+   "excludes": "",
+   "citation": "https://services1.passportindia.gov.in/AppOnlineProject/pdf/Citizen_Charter.pdf",
+   "limit": "7 working days"
+  },
+  {
+   "id": "passport-reissue-pv",
+   "office_type": "passport",
+   "name": "Passport re-issue (police verification needed)",
+   "days": 30,
+   "source_url": "https://services1.passportindia.gov.in/AppOnlineProject/pdf/Citizen_Charter.pdf",
+   "unit": "working days",
+   "page": null,
+   "condition": "",
+   "excludes": "police verification period",
+   "citation": "https://services1.passportindia.gov.in/AppOnlineProject/pdf/Citizen_Charter.pdf",
+   "limit": "30 working days"
+  },
+  {
+   "id": "passport-tatkaal",
+   "office_type": "passport",
+   "name": "Tatkaal passport",
+   "days": 3,
+   "source_url": "https://services1.passportindia.gov.in/AppOnlineProject/pdf/Citizen_Charter.pdf",
+   "unit": "working days",
+   "page": null,
+   "condition": "if the applicant is eligible under the Tatkaal scheme",
+   "excludes": "",
+   "citation": "https://services1.passportindia.gov.in/AppOnlineProject/pdf/Citizen_Charter.pdf",
+   "limit": "3 working days"
+  },
+  {
+   "id": "police-clearance-certificate",
+   "office_type": "passport",
+   "name": "Police clearance certificate",
+   "days": 7,
+   "source_url": "https://services1.passportindia.gov.in/AppOnlineProject/pdf/Citizen_Charter.pdf",
+   "unit": "working days",
+   "page": null,
+   "condition": "",
+   "excludes": "police verification period",
+   "citation": "https://services1.passportindia.gov.in/AppOnlineProject/pdf/Citizen_Charter.pdf",
+   "limit": "7 working days"
+  }
+ ],
+ "appeals": null,
+ "helpline": "1800 258 1800",
+ "grievance": {
+  "portals": [
+   "https://www.passportindia.gov.in/psp/Grievance",
+   "https://pgportal.gov.in"
+  ],
+  "phones": [
+   "011-23384519",
+   "011-23384497"
+  ],
+  "email": "passport.pg@mea.gov.in",
+  "source_name": "Passport Seva Citizen's Charter (Ministry of External Affairs)",
+  "complaint_to": "rpo-bhopal",
+  "complaint_email": "",
+  "source_url": "https://services1.passportindia.gov.in/AppOnlineProject/pdf/Citizen_Charter.pdf"
+ },
+ "unmatched": [
+  {
+   "title": "Sagarji MPOnline & Grahak Seva Kendra",
+   "why": "Google lists it as 'Internet cafe'"
+  },
+  {
+   "title": "Indore Passport & Visa Services",
+   "why": "Google lists it as 'Passport Agent'"
+  },
+  {
+   "title": "MPOnline & CSC CENTER OM SAI RAM CYBER",
+   "why": "Google lists it as 'Internet cafe'"
+  },
+  {
+   "title": "Mp Online & Csc Centre",
+   "why": "Google lists it as 'Internet cafe'"
+  },
+  {
+   "title": "Post Office Passport Seva Kendra/ POPSK",
+   "why": "no official office in this city matched (shares no phone, code, PIN or place name)"
+  },
+  {
+   "title": "parishram seva kendra",
+   "why": "Google lists it as 'Supermarket'"
+  },
+  {
+   "title": "AdaniWilmarLTD",
+   "why": "Google lists it as 'Corporate office'"
+  },
+  {
+   "title": "Exim Expertise( SINCE 2009)",
+   "why": "Google lists it as 'Manufacturer'"
+  },
+  {
+   "title": "Passport Office",
+   "why": "no official office in this city matched (shares no phone, code, PIN or place name)"
+  },
+  {
+   "title": "Post Office Passport Seva Kendra, Dhar",
+   "why": "no official office in this city matched (shares no phone, code, PIN or place name)"
+  },
+  {
+   "title": "Dewas Post Office",
+   "why": "no official office in this city matched (shares no phone, code, PIN or place name)"
+  },
+  {
+   "title": "PASSPORT SEVA KENDRA PSK RATLAM",
+   "why": "no official office in this city matched (shares no phone, code, PIN or place name)"
+  },
+  {
+   "title": "Passport Seva",
+   "why": "Google lists it as 'Consultant'"
+  },
+  {
+   "title": "Passport Seva Kendra Bapunagar",
+   "why": "no official office in this city matched (shares no phone, code, PIN or place name)"
+  },
+  {
+   "title": "Post Office Passport Seva Kendra, Gadchiroli",
+   "why": "no official office in this city matched (shares no phone, code, PIN or place name)"
+  },
+  {
+   "title": "Passport Seva",
+   "why": "Google lists it as 'Passport Agent'"
+  },
+  {
+   "title": "Post Office Passport Seva Kendras",
+   "why": "Google lists it as 'Internet shop'"
+  },
+  {
+   "title": "Passport Seva Indore",
+   "why": "no official office in this city matched (shares no phone, code, PIN or place name)"
+  },
+  {
+   "title": "Shri [name] Passport Services",
+   "why": "Google lists it as 'Passport Agent'"
+  },
+  {
+   "title": "SP office indore",
+   "why": "no official office in this city matched (shares no phone, code, PIN or place name)"
+  },
+  {
+   "title": "Sundaram International",
+   "why": "no official office in this city matched (shares no phone, code, PIN or place name)"
+  },
+  {
+   "title": "New Babji International",
+   "why": "no official office in this city matched (same PIN 452010)"
+  },
+  {
+   "title": "Shaka Lahiya Yatayat Agency",
+   "why": "no official office in this city matched (shares no phone, code, PIN or place name)"
+  },
+  {
+   "title": "Passport and online services",
+   "why": "Google lists it as 'Passport Agent'"
+  },
+  {
+   "title": "SmotPro | Visa Agent Indore",
+   "why": "Google lists it as 'Visa and passport office'"
+  },
+  {
+   "title": "new office",
+   "why": "no official office in this city matched (shares no phone, code, PIN or place name)"
+  },
+  {
+   "title": "Maa gaytri travel International",
+   "why": "Google lists it as 'Visa and passport office'"
+  },
+  {
+   "title": "Space Tours & Travels",
+   "why": "Google lists it as 'Visa and passport office'"
+  },
+  {
+   "title": "Universal Passport Consultants",
+   "why": "Google lists it as 'Passport Agent'"
+  },
+  {
+   "title": "Certificate Attestation UAE Embassy Attestation Apostille Services in Indore",
+   "why": "same department, but not an office citizens apply at"
+  },
+  {
+   "title": "G R MALVIYA OVERSEAS",
+   "why": "Google lists it as 'Visa and passport office'"
+  },
+  {
+   "title": "Get Journey Travels",
+   "why": "Google lists it as 'Visa Agent'"
+  },
+  {
+   "title": "Universal Haj And Umrah Tours",
+   "why": "Google lists it as 'Visa and passport office'"
+  },
+  {
+   "title": "Sky Tours & Visa Consultants | Travel Packages, Flights & Hotels",
+   "why": "Google lists it as 'Visa Agent'"
+  },
+  {
+   "title": "Nikhil Enterprises",
+   "why": "Google lists it as 'Certification agency'"
+  }
+ ],
+ "lookalikes": [],
+ "sweep": [
+  {
+   "engine": "google_maps",
+   "purpose": "Maps sweep: \"Passport Seva Kendra\"",
+   "search_id": "6b1bb76f9ae491cd79cbe31b",
+   "searched_at": "2026-12-11 08:42 UTC"
+  },
+  {
+   "engine": "google_maps",
+   "purpose": "Maps sweep: \"Passport Office\"",
+   "search_id": "6b1bb770aaf72d364c5495a8",
+   "searched_at": "2026-12-11 08:42 UTC"
+  }
+ ],
+ "searches_by_engine": {
+  "google_maps": 4,
+  "google_maps_reviews": 11,
+  "google": 2,
+  "google_ai_overview": 2,
+  "google_ai_mode": 2,
+  "bing_maps": 2
+ },
+ "searches": 23
+}

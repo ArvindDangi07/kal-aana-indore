@@ -1,4 +1,4 @@
-"""Which office a person means: by RTO code ("KA-05", "ka 5") or by whole words of its name or address.
+"""Which office a person means: by RTO code ("MP-09", "mp 9") or by whole words of its name or address.
 
 Shared by the MCP server (an assistant names an office) and the ask box on the web app (a citizen
 describes their problem). A neighbourhood alone is not an office: when two offices fit equally
@@ -14,15 +14,22 @@ from typing import Any, Final
 TYPE_WORDS: Final = {
     "rto": frozenset({"rto", "rtos", "arto", "transport", "driving", "licence", "license", "ll", "dl", "vehicle", "rc"}),
     "subregistrar": frozenset({"sub", "registrar", "subregistrar", "sro", "property", "marriage", "encumbrance", "ec",
-                               "sale", "deed"}),
+                               "sale", "deed", "registry", "mpigr", "sampada"}),
     "passport": frozenset({"passport", "psk", "popsk", "rpo", "tatkal", "tatkaal", "pcc"}),
+    "collectorate": frozenset({"collector", "collectorate", "dm", "magistrate", "jansunwai", "jansunvai", "loksewa",
+                               "zila", "jila", "panchayat", "tehsil", "sdm"}),
+    "municipal": frozenset({"imc", "municipal", "nigam", "corporation", "nagarnigam", "parishad", "ward"}),
 }
 # Words that name every office (or none) and so can't tell offices apart.
 _STOPWORDS: Final = frozenset({
-    "regional", "office", "offices", "bengaluru", "bangalore", "blr", "nagar", "layout",
-    "road", "rd", "main", "assistant", "stage", "phase", "near", "the", "of", "and", "no", "survey", "hobli",
-    "village", "karnataka", "sector", "block", "cross", "number", "phone", "contact", "in", "at", "for", "me",
-    "s", "registrars", "registration", "registry", "floor", "building", "complex", "opp", "bangalore",
+    "regional", "office", "offices", "indore", "madhya", "pradesh", "mp", "bengaluru", "bangalore", "blr",
+    "nagar", "layout", "road", "rd", "main", "marg", "assistant", "stage", "phase", "near", "the", "of", "and",
+    "no", "survey", "hobli", "village", "karnataka", "sector", "block", "cross", "number", "phone", "contact",
+    "in", "at", "for", "me", "s", "registrars", "registration", "registry", "floor", "building", "complex", "opp",
+    "district", "division", "administrative", "new",
+    "ka", "ki", "ke", "kya", "hai", "hain", "kahan", "kaise", "karein", "kare", "karun", "se", "mein", "me", "ko",
+    "par", "pe", "mera", "meri", "mere", "bahut", "din", "chahiye", "jana", "hota", "hoti", "kaunsa", "kaunsi",
+    "nahi", "mil", "raha", "rahi", "wala", "wali", "pata", "batao", "bataiye", "email", "address", "timing", "timings",
 }).union(*TYPE_WORDS.values())
 
 
@@ -99,20 +106,33 @@ def find_office(query: str, snapshots: dict[str, dict[str, Any]], office_type: s
     named_types = [t for t, w in TYPE_WORDS.items() if words & w]
     types = [office_type] if office_type else named_types or list(snapshots)
     offices = [o for t in types if t in snapshots for o in snapshots[t]["offices"]]
-    code = re.search(r"\bka\s*-?\s*0?(\d{1,2})\b", query, re.I)
+    code = re.search(r"\b(mp|ka)\s*-?\s*0?(\d{1,2})\b", query, re.I)
     if code and "rto" in snapshots:
-        wanted = f"KA-{int(code.group(1)):02d}"
+        wanted = f"{code.group(1).upper()}-{int(code.group(2)):02d}"
         match = next((o for o in snapshots["rto"]["offices"] if o["code"] == wanted), None)
         if match:
             return match
-        raise NoSuchOffice(f"There is no Bengaluru RTO with code {wanted}. Known RTOs: {_known(snapshots['rto']['offices'])}")
+        raise NoSuchOffice(f"There is no Indore RTO with code {wanted}. Known RTOs: {_known(snapshots['rto']['offices'])}")
     words_in_query = tokens(without_home(query) if free_text else query)
     found = set(words_in_query) | joined(words_in_query)  # "J P Nagar" also reads as "jp"
     if "regional" in words and "passport" in words:
         words = words | {"rpo"}
-    # A kind only one office has ("RPO", "POPSK") names that office, though the word is also a type word.
+    # A kind only one office has ("RPO", "POPSK", "Collectorate") names that office, though the word is also a type word.
     kinds = [o.get("kind", "").lower() for o in offices]
     unique_kind = {k for k in kinds if k and kinds.count(k) == 1 and k in words}
+    if not (found or unique_kind):
+        # For Indore, single-office categories ("Indore RTO", "Nagar Nigam Indore", "District Registrar Indore")
+        # and explicit "collector office" / "dm office" uniquely identify their office even when all tokens are type words.
+        if len(named_types) == 1 and len(offices) == 1:
+            return offices[0]
+        if named_types == ["collectorate"] and (words & {"collector", "collectorate", "dm", "magistrate", "jansunwai", "jansunvai"}):
+            col = next((o for o in offices if o.get("kind", "").lower() == "collectorate"), None)
+            if col:
+                return col
+        if named_types == ["collectorate"] and (words & {"zila", "jila", "panchayat"}):
+            zp = next((o for o in offices if "panchayat" in o.get("kind", "").lower()), None)
+            if zp:
+                return zp
     if free_text:
         found -= _NEVER_ALONE
         if not (named_types or office_type):
@@ -127,7 +147,7 @@ def find_office(query: str, snapshots: dict[str, dict[str, Any]], office_type: s
 
     scored = sorted(((score(o), o) for o in offices), key=lambda s: s[0], reverse=True)
     if not (found or unique_kind) or not scored or scored[0][0] == 0:
-        raise NoSuchOffice(f"No Bengaluru office matches {query!r} by code or name. A neighbourhood is not an office; "
+        raise NoSuchOffice(f"No Indore office matches {query!r} by code or name. A neighbourhood is not an office; "
                            f"ask the user which office, from: {_known(offices)}")
     if len(scored) > 1 and scored[1][0] == scored[0][0]:
         tied = [o for n, o in scored if n == scored[0][0]]

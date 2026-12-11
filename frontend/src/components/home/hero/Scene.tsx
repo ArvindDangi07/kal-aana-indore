@@ -33,7 +33,7 @@ const SLOTS: Record<"wide" | "narrow", Slot[]> = {
 /** "KA-01 RTO Bengaluru Central (HSR Layout)" to "HSR Layout RTO"; passport offices keep their own short names. */
 function shortName(label: string): string {
   const m = label.match(/\b(A?RTO) (.+?)(?: \((.+)\))?$/);
-  if (!m) return label.replace(/, Bengaluru$/, "");
+  if (!m) return label.replace(/, Indore$/, "");
   const [, kind, name, area] = m;
   return `${area && !/ and /.test(area) ? area : name} ${kind}`;
 }
@@ -46,14 +46,14 @@ export default function Scene({ signals, still, running, dense, onReady }: Scene
   const director = useRef<Director | null>(null);
   const slots = SLOTS[dense ? "wide" : "narrow"];
 
-  // Office landlines (the 080 numbers of the RTOs and passport offices), one per number, alternating kinds.
+  // Office landlines (Indore 0731 numbers), falling back to any verified official number.
   const lines = useMemo(() => {
     if (!data) return [];
     const seen = new Set<string>();
-    const pool = data.offices.filter((o) => /^080 /.test(o.official) && !seen.has(o.official) && seen.add(o.official));
-    const rto = pool.filter((o) => o.type === "rto"), other = pool.filter((o) => o.type !== "rto");
-    const mixed = rto.flatMap((o, i) => (i % 3 === 1 && other.length ? [other.shift()!, o] : [o]));
-    return mixed.slice(0, slots.length).map((o) => ({ id: o.id, name: shortName(o.label), number: o.official }));
+    const withPhone = data.offices.filter((o) => o.official && !seen.has(o.official) && seen.add(o.official));
+    const pool = withPhone.filter((o) => /^0731 /.test(o.official));
+    const chosen = pool.length ? pool : withPhone;
+    return chosen.slice(0, slots.length).map((o) => ({ id: o.id, name: shortName(o.label), number: o.official }));
   }, [data, slots.length]);
 
   useEffect(() => {

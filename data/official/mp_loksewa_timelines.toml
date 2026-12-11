@@ -1,0 +1,22 @@
+# Madhya Pradesh Lok Sevaon Ke Pradan Ki Guarantee Adhiniyam, 2010
+# (Madhya Pradesh Public Service Guarantee Act, 2010)
+#
+# Official portal: https://mpedistrict.gov.in/
+# State grievance portal: https://cmhelpline.mp.gov.in/ (CM Helpline 181)
+#
+# STRICT VERIFICATION NOTICE:
+# Karnataka Sakala timelines MUST NOT be reused for Madhya Pradesh.
+# On 2026-12-11, automated probes of mpedistrict.gov.in returned an ASP.NET portal shell without
+# machine-readable gazette PDF tables for exact notified working-day limits for Transport (DL/RC),
+# Registration & Stamps (deeds/certified copies/encumbrance), and IMC services.
+# Therefore, no unverified service `[[service]]` deadlines are fabricated here.
+# Once verified from the official MP Gazette / MP e-District notification, add each `[[service]]`
+# entry with its exact `id`, `office_type`, `name`, `days`, `unit`, `page`, and `source_url`.
+
+[meta]
+office_type = "rto"
+act = "Madhya Pradesh Lok Sevaon Ke Pradan Ki Guarantee Adhiniyam, 2010"
+source_url = "https://mpedistrict.gov.in/"
+source_name = "MP e-District — Public Service Guarantee Portal (awaiting verified service gazette PDFs)"
+portal_url = "https://mpedistrict.gov.in/"
+fetched = 2026-12-11

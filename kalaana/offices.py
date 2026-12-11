@@ -33,6 +33,7 @@ class City:
 
 
 CITIES: Final = {
+    "Indore": City("Indore", "@22.7196,75.8577,12z", "Indore,Madhya Pradesh,India", "731"),
     "Bengaluru": City("Bengaluru", "@12.9716,77.5946,11z", "Bengaluru,Karnataka,India", "80"),
 }
 
@@ -69,7 +70,7 @@ class OfficeType:
     # one of the official offices are "lookalikes": agents and cafes named like the office.
     official_name: re.Pattern[str] | None = None
     promise: str = "the law"
-    promise_name: str = "Karnataka Sakala Services Act, 2011"
+    promise_name: str = "Madhya Pradesh Lok Seva Guarantee Act, 2010"
 
 
 OFFICE_TYPES: Final = {
@@ -138,11 +139,45 @@ OFFICE_TYPES: Final = {
         promise="the Citizen's Charter",
         promise_name="Passport Seva Citizen's Charter (Ministry of External Affairs)",
     ),
+    "collectorate": OfficeType(
+        id="collectorate",
+        label="District Administration & Collectorate",
+        maps_queries=("Collector Office Indore", "Zila Panchayat Indore"),
+        maps_categories=frozenset({"", "Government office", "District government office", "Regional government office",
+                                   "State government office", "Local government office", "City or town hall"}),
+        looks_like=re.compile(r"collector(?:ate)?|district magistrate|zila\s+panchayat|lok\s+seva\s+kendra", re.I),
+        not_an_office=re.compile(r"park|bus stop|school|bank|hotel|atm", re.I),
+        facility=re.compile(r"parking|canteen", re.I),
+        private=re.compile(r"\bservices?\b|\bagen(?:t|cy)\b|consultan|xerox|cyber", re.I),
+        review_queries=("phone", "bribe", "agent"),
+        short="collectorate office",
+        plural="collectorate offices",
+        nav="Collectorate",
+        department="District Administration, Indore",
+        officer="District Collector",
+    ),
+    "municipal": OfficeType(
+        id="municipal",
+        label="Municipal Corporation",
+        maps_queries=("Indore Municipal Corporation", "Nagar Nigam Indore"),
+        maps_categories=frozenset({"", "Municipal corporation", "City or town hall", "Government office",
+                                   "Local government office", "Regional government office", "State government office"}),
+        looks_like=re.compile(r"municipal\s+corporation|nagar\s+nigam|\bI\.?M\.?C\b", re.I),
+        not_an_office=re.compile(r"park|bus stop|school|garden|toilet|kachra|garbage\s+depot", re.I),
+        facility=re.compile(r"parking|park|auditorium", re.I),
+        private=re.compile(r"\bservices?\b|consultan|\bagen(?:t|cy)\b|contractor", re.I),
+        review_queries=("phone", "bribe", "agent"),
+        short="municipal office",
+        plural="municipal offices",
+        nav="Municipal",
+        department="Indore Municipal Corporation",
+        officer="Municipal Commissioner",
+    ),
 }
 
-# "KA-05", "KA 05", "KA05", "(KA 5)"
-_RTO_CODE = re.compile(r"\bKA\s?-?\s?0?(\d{1,2})\b", re.I)
-_PINCODE = re.compile(r"(?<!\d)(5\d{2})\s?(\d{3})(?!\d)")
+# "MP-09", "MP 09", "MP09", "KA-05", "KA 05"
+_RTO_CODE = re.compile(r"\b(MP|KA)\s?-?\s?0?(\d{1,2})\b", re.I)
+_PINCODE = re.compile(r"(?<!\d)([456]\d{2})\s?(\d{3})(?!\d)")
 
 
 @dataclass(frozen=True)
@@ -252,8 +287,11 @@ class MatchResult:
         return [o for o in offices if self.primary(o.id) is None]
 
 
-_GENERIC_NAME_WORDS: Final = frozenset({"rto", "arto", "bengaluru", "bangalore", "north", "south", "east", "west", "central", "stu", "and",
-                                        "regional", "passport", "office", "seva", "sewa", "kendra", "post"})
+_GENERIC_NAME_WORDS: Final = frozenset({"rto", "arto", "indore", "madhya", "pradesh", "mp", "bengaluru", "bangalore",
+                                        "north", "south", "east", "west", "central", "stu", "and", "regional",
+                                        "passport", "office", "seva", "sewa", "kendra", "post", "collector",
+                                        "collectorate", "zila", "panchayat", "municipal", "corporation", "nagar",
+                                        "nigam", "district", "registrar"})
 
 
 def place_names(office: Office) -> list[str]:
@@ -272,7 +310,7 @@ def score(listing: Listing, office: Office) -> Match:
     if listing.phone and listing.phone.key in office.phone_keys:
         found.append(("phone", f"phone {listing.phone.display} is in the official directory"))
     code = _RTO_CODE.search(listing.title)
-    if office.code and code and f"KA-{int(code.group(1)):02d}" == office.code:
+    if office.code and code and f"{code.group(1).upper()}-{int(code.group(2)):02d}" == office.code:
         found.append(("code", f"title names {office.code}"))
     if office.pincode and listing.pincode == office.pincode:
         found.append(("pin", f"same PIN {office.pincode}"))
@@ -287,15 +325,16 @@ def score(listing: Listing, office: Office) -> Match:
 
 
 def address_overlap(a: str, b: str) -> int:
-    """Distinctive words two addresses share (house numbers and street names, not "Bengaluru")."""
+    """Distinctive words two addresses share (house numbers and street names, not "Indore")."""
     def words(text: str) -> set[str]:
-        return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in _ADDRESS_NOISE and not re.fullmatch(r"5\d{5}", w)}
+        return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in _ADDRESS_NOISE and not re.fullmatch(r"[456]\d{5}", w)}
     return len(words(a) & words(b))
 
 
-_ADDRESS_NOISE: Final = frozenset({"bengaluru", "bangalore", "karnataka", "india", "road", "rd", "main", "cross", "floor",
-                                   "office", "sub", "registrar", "registrars", "s", "the", "of", "and", "no", "near", "opp",
-                                   "post", "1st", "2nd", "3rd", "layout", "nagar", "stage", "block", "building"})
+_ADDRESS_NOISE: Final = frozenset({"indore", "madhya", "pradesh", "mp", "bengaluru", "bangalore", "karnataka", "india",
+                                   "road", "rd", "main", "cross", "floor", "marg", "office", "sub", "registrar",
+                                   "registrars", "s", "the", "of", "and", "no", "near", "opp", "post", "1st", "2nd",
+                                   "3rd", "layout", "nagar", "stage", "block", "building"})
 
 
 def _role(listing: Listing, office_type: OfficeType) -> Role:

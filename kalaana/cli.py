@@ -112,7 +112,7 @@ def print_report(scores: list[OfficeScore], city: str, office_type: str, as_of: 
         print(f"  {s.office.code + ' ' + s.office.name:<44}  not scored: {s.reachability.checks[0].detail}")
 
     print(f"\nPossible statutory breaches, last {RECENT_DAYS // 365} years (a reviewer reports a wait at least 25% past the "
-          f"Sakala timeline). Found among the collected reviews: not a rate, and not comparable between offices.")
+          f"notified service timeline). Found among the collected reviews: not a rate, and not comparable between offices.")
     for s in scored:
         for b in s.breaches:
             print(f"  {s.office.code} {b.quote.date}: {b.explanation}")
@@ -146,7 +146,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("official", help="list the official directories and statutory timelines")
     c = sub.add_parser("collect", help="sweep Google Maps listings and reviews for one office type")
     c.add_argument("office_type", choices=list(OFFICE_TYPES))
-    c.add_argument("--city", default="Bengaluru", choices=list(CITIES))
+    c.add_argument("--city", default="Indore", choices=list(CITIES))
     c.add_argument("--budget", type=int, help="max fresh searches for this run (default: KALAANA_SEARCH_BUDGET in .env)")
     c.add_argument("--pages", type=positive_int, default=2, help="Maps result pages per query")
     c.add_argument("--newest-pages", type=positive_int, default=4, help="most newest-first review pages per office")
@@ -160,7 +160,7 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--allow-partial", action="store_true", help="save even if some searches didn't run")
     v = sub.add_parser("citizen", help="what Google Search and its AI Overview show for each office's phone number")
     v.add_argument("office_type", choices=list(OFFICE_TYPES))
-    v.add_argument("--city", default="Bengaluru", choices=list(CITIES))
+    v.add_argument("--city", default="Indore", choices=list(CITIES))
     v.add_argument("--budget", type=int, help="max fresh searches for this run (default: KALAANA_SEARCH_BUDGET in .env)")
     v.add_argument("--offices", type=positive_int, help="only the N offices whose Maps listings have the most reviews")
     v.add_argument("--plan", action="store_true", help="spend nothing; count the fresh searches a run would make")
@@ -170,12 +170,12 @@ def main(argv: list[str] | None = None) -> int:
     k.add_argument("text", help='for example: "applied for my learner\'s licence at RTO South 3 weeks ago"')
     x = sub.add_parser("crosscheck", help="look each office up on Bing Maps: is the missing number only Google's problem?")
     x.add_argument("office_type", choices=list(OFFICE_TYPES))
-    x.add_argument("--city", default="Bengaluru", choices=list(CITIES))
+    x.add_argument("--city", default="Indore", choices=list(CITIES))
     x.add_argument("--budget", type=int, help="max fresh searches for this run (default: KALAANA_SEARCH_BUDGET in .env)")
     x.add_argument("--plan", action="store_true", help="spend nothing; count the fresh searches a run would make")
     b = sub.add_parser("snapshot", help="join the official data, collection, scores and citizen view into data/snapshot/")
     b.add_argument("office_type", choices=list(OFFICE_TYPES))
-    b.add_argument("--city", default="Bengaluru", choices=list(CITIES))
+    b.add_argument("--city", default="Indore", choices=list(CITIES))
     w = sub.add_parser("serve", help="run the web app from the committed snapshot")
     w.add_argument("--port", type=positive_int, default=8000)
     f = sub.add_parser("refine", help="read the labelled reviews with a local LLM via Ollama, then score it")
@@ -189,7 +189,7 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--only", nargs="*", help="scenario ids to run (default: all)")
     r = sub.add_parser("report", help="print the city report card from a saved collection (no searches)")
     r.add_argument("office_type", choices=list(OFFICE_TYPES))
-    r.add_argument("--city", default="Bengaluru", choices=list(CITIES))
+    r.add_argument("--city", default="Indore", choices=list(CITIES))
     a = p.parse_args(argv)
 
     data = official.load()

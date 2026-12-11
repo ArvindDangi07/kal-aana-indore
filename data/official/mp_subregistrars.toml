@@ -1,0 +1,27 @@
+# Department of Registration and Stamps (MPIGR), Indore, Madhya Pradesh.
+# District Registrar office contact details verified directly from indore.nic.in on 2026-12-11.
+# Individual Sub-Registrar Offices (Indore-1 through Indore-4) require manual verification via
+# https://mpigr.gov.in/ (SAMPADA 2.0 Angular portal, JS-rendered).
+
+[meta]
+office_type = "subregistrar"
+source_url = "https://indore.nic.in/en/departments/department-of-registration-and-stamps/"
+source_name = "District Indore Administration (indore.nic.in) & MP Registration and Stamps (mpigr.gov.in)"
+fetched = 2026-12-11
+city = "Indore"
+
+[[office]]
+id = "sro-indore-dr"
+name = "District Registrar Office, Indore"
+kind = "District Registrar"
+group = "Indore District"
+address = "Satellite Building, Moti Tabela Collectorate, Indore, Madhya Pradesh"
+landlines = ["0731-2360896"]
+source_url = "https://indore.nic.in/en/departments/department-of-registration-and-stamps/"
+verification_status = "verified"
+lat = 22.7085084
+lng = 75.8548684
+coords_verified = false
+coords_source = "OpenStreetMap Nominatim (Collectorate Bus Stop, Moti Tabela Road, Indore)"
+note = "Verified from indore.nic.in (page last updated 16.08.2019). Individual Sub-Registrar Office jurisdictions (Indore-1 to Indore-4) and current direct phones/addresses await manual verification on mpigr.gov.in / SAMPADA 2.0."
+aliases = ["Moti Tabela", "District Registrar", "Sub Registrar Indore", "MPIGR Indore", "Registry Office Indore", "Satellite Building"]
